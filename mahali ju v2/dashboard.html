@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="مدیریت حساب کاربری، درخواست‌های خدمات، پیشنهادها و کسب‌وکارهای ثبت‌شده در محلی‌جو">
+    <title>پنل کاربری | محلی‌جو</title>
+
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet"
+    href="https://unpkg.com/@majidh1/jalalidatepicker/dist/jalalidatepicker.min.css">
+    <script src="js/bootstrap.bundle.js" defer></script>
+    <script src="https://unpkg.com/@majidh1/jalalidatepicker/dist/jalalidatepicker.min.js"></script>
+    <script src="js/dashboard.js" defer></script>
+
+</head>
+<body>
+    <header class="site-header">
+    <div class="container">
+
+        <div class="header-content">
+
+            <!-- Logo -->
+            <a href="/" class="navbar-brand d-flex align-items-center gap-2">
+                <img src="logo/logo.png" alt="لوگوی محلی‌جو">
+            </a>
+
+            <!-- Search -->
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input
+                    type="search"
+                    placeholder="جستجوی کسب‌وکار یا خدمات..."
+                >
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <a href="#">صفحه اصلی</a>
+                <a href="#">دسته‌بندی‌ها</a>
+                <a href="#">کسب‌وکارها</a>
+                <a href="#">درباره ما</a>
+            </nav>
+
+            <!-- Desktop Actions -->
+            <div class="desktop-actions">
+                <a href="#" class="btn btn-outline-primary">ورود</a>
+                <a href="#" class="btn btn-primary">ثبت کسب‌وکار</a>
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+<nav class="mobile-bottom-nav">
+
+    <a href="/" class="bottom-item ">
+        <svg viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        <span>خانه</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="8" height="8" rx="2"/>
+            <rect x="13" y="3" width="8" height="8" rx="2"/>
+            <rect x="3" y="13" width="8" height="8" rx="2"/>
+            <rect x="13" y="13" width="8" height="8" rx="2"/>
+        </svg>
+        <span>دسته‌ها</span>
+    </a>
+
+    <a href="#" class="bottom-item add-business">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v8M8 12h8"/>
+        </svg>
+        <span>افزودن</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="7" width="18" height="14" rx="2"/>
+            <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+        </svg>
+        <span>کسب‌وکارها</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+        <span>پروفایل</span>
+    </a>
+
+</nav>
+
+    <main class="dashboard-page">
+        <div class="container">
+
+            <nav class="dashboard-breadcrumb" aria-label="مسیر صفحه">
+                <a href="index.html">صفحه اصلی</a>
+                <i class="bi bi-chevron-left"></i>
+                <span>پنل کاربری</span>
+            </nav>
+
+            <!-- نوار باز کردن منوی موبایل -->
+            <div class="mobile-dashboard-toolbar">
+                <button type="button"
+                        class="mobile-menu-toggle"
+                        id="openDashboardMenu"
+                        aria-controls="dashboardSidebar"
+                        aria-expanded="false">
+                    <i class="bi bi-list"></i>
+                    <span>منوی پنل کاربری</span>
+                </button>
+            </div>
+
+            <div class="dashboard-layout">
+
+                <!-- سایدبار -->
+                <aside class="dashboard-sidebar" id="dashboardSidebar" aria-label="منوی پنل کاربری" aria-hidden="true">
+
+                    <button type="button" class="mobile-menu-close" id="closeDashboardMenu">
+                        <span>بستن منو</span>
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+
+                    <div class="dashboard-user">
+                        <div class="user-avatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <div class="user-info">
+                            <h1 id="sidebarUserName">علی محمدی</h1>
+                            <span>09123456789</span>
+                        </div>
+                        <span class="user-status"><i class="bi bi-circle-fill"></i> حساب فعال</span>
+                    </div>
+
+                    <nav class="dashboard-menu" aria-label="بخش‌های پنل">
+                        <button type="button" class="dashboard-menu-item active" data-panel-target="overview">
+                            <i class="bi bi-grid"></i><span>نمای کلی</span>
+                        </button>
+                        <button type="button" class="dashboard-menu-item" data-panel-target="requests">
+                            <i class="bi bi-clipboard-check"></i><span>درخواست‌های من</span>
+                            <span class="menu-count">۲</span>
+                        </button>
+                        <button type="button" class="dashboard-menu-item" data-panel-target="offers">
+                            <i class="bi bi-receipt"></i><span>پیشنهادهای من</span>
+                        </button>
+                        <button type="button" class="dashboard-menu-item" data-panel-target="businesses">
+                            <i class="bi bi-shop"></i><span>کسب‌وکارهای من</span>
+                        </button>
+                        <button type="button" class="dashboard-menu-item" data-panel-target="saved">
+                            <i class="bi bi-bookmark"></i><span>ذخیره‌شده‌ها</span>
+                        </button>
+                        <button type="button" class="dashboard-menu-item" data-panel-target="verification">
+                        <i class="bi bi-shield-check"></i>
+                        <span>احراز هویت</span>
+                        <span class="menu-count verification-menu-status">!</span>
+                        </button>
+                        <span class="dashboard-menu-divider"></span>
+                        <button type="button" class="dashboard-menu-item" data-panel-target="roles">
+                            <i class="bi bi-person-badge"></i><span>نقش‌های من</span>
+                        </button>
+                        <button type="button" class="dashboard-menu-item" data-panel-target="profile">
+                            <i class="bi bi-person-gear"></i><span>اطلاعات حساب</span>
+                        </button>
+                        <a href="index.html" class="dashboard-menu-item logout-link">
+                            <i class="bi bi-box-arrow-right"></i><span>خروج از حساب</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- محتوای پنل -->
+                <section class="dashboard-content" aria-live="polite">
+
+                    <!-- نمای کلی -->
+                    <section class="dashboard-panel active" id="panel-overview">
+                        <div class="dashboard-heading">
+                            <div>
+                                <span class="dashboard-eyebrow">پنل مدیریت حساب</span>
+                                <h2>سلام <span id="welcomeUserName">علی</span> عزیز!</h2>
+                                <p>از این قسمت می‌تونی فعالیت‌ها و اطلاعات حساب کاربری‌ات رو مدیریت کنی.</p>
+                            </div>
+                            <a href="service-request-create.html" class="dashboard-primary-btn">
+                                <i class="bi bi-plus-lg"></i> ثبت درخواست جدید
+                            </a>
+                        </div>
+
+                        
+<div class="dashboard-stats">
+
+    <button type="button"
+            class="stat-card stat-card-link"
+            data-panel-target="requests"
+            aria-label="مشاهده درخواست‌های من">
+
+        <div class="stat-icon stat-blue">
+            <i class="bi bi-clipboard-check"></i>
+        </div>
+
+        <div>
+            <span>درخواست‌های من</span>
+            <strong>۲</strong>
+        </div>
+
+        <i class="bi bi-arrow-left stat-arrow"></i>
+    </button>
+
+    <button type="button"
+            class="stat-card stat-card-link"
+            data-panel-target="offers"
+            aria-label="مشاهده پیشنهادهای من">
+
+        <div class="stat-icon stat-green">
+            <i class="bi bi-receipt"></i>
+        </div>
+
+        <div>
+            <span>پیشنهادهای ارسال‌شده</span>
+            <strong id="offersStat">—</strong>
+        </div>
+
+        <i class="bi bi-arrow-left stat-arrow"></i>
+    </button>
+
+    <button type="button"
+            class="stat-card stat-card-link"
+            data-panel-target="businesses"
+            aria-label="مشاهده کسب‌وکارهای من">
+
+        <div class="stat-icon stat-orange">
+            <i class="bi bi-shop"></i>
+        </div>
+
+        <div>
+            <span>کسب‌وکارهای من</span>
+            <strong id="businessesStat">—</strong>
+        </div>
+
+        <i class="bi bi-arrow-left stat-arrow"></i>
+    </button>
+
+    <button type="button"
+            class="stat-card stat-card-link"
+            data-panel-target="saved"
+            aria-label="مشاهده موارد ذخیره‌شده">
+
+        <div class="stat-icon stat-purple">
+            <i class="bi bi-bookmark"></i>
+        </div>
+
+        <div>
+            <span>موارد ذخیره‌شده</span>
+            <strong>۴</strong>
+        </div>
+
+        <i class="bi bi-arrow-left stat-arrow"></i>
+    </button>
+
+</div>
+
+<!-- وضعیت احراز هویت -->
+<div class="verification-summary dashboard-section">
+    <div class="section-heading">
+        <div>
+            <h3>وضعیت احراز هویت</h3>
+            <p>وضعیت تأیید هویت حساب کاربری شما</p>
+        </div>
+        <span class="verification-badge verification-unverified"
+              id="overviewVerificationBadge">
+            تأیید نشده
+        </span>
+    </div>
+
+    <div class="verification-summary-content">
+        <div class="verification-summary-icon">
+            <i class="bi bi-shield-check"></i>
+        </div>
+
+        <div class="verification-summary-info">
+            <strong id="overviewVerificationTitle">
+                هویت خود را تأیید کنید
+            </strong>
+            <p id="overviewVerificationDescription">
+                برای استفاده از امکانات نیازمند احراز هویت، اطلاعات هویتی خود را تکمیل کنید.
+            </p>
+        </div>
+    </div>
+
+    <button type="button"
+            class="dashboard-primary-btn"
+            data-panel-target="verification"
+            id="overviewVerificationButton">
+        <i class="bi bi-arrow-left"></i>
+        شروع احراز هویت
+    </button>
+</div>
+
+
+                        <div class="dashboard-section">
+                            <div class="section-heading">
+                                <div><h3>نقش‌های فعال من</h3><p>امکانات فعال‌شده برای حساب کاربری شما</p></div>
+                                <button class="section-link" type="button" data-panel-target="roles">مدیریت نقش‌ها <i class="bi bi-chevron-left"></i></button>
+                            </div>
+                            <div class="active-roles-preview" id="activeRolesPreview"></div>
+                        </div>
+
+                        <div class="dashboard-section">
+                            <div class="section-heading">
+                                <div><h3>آخرین فعالیت‌ها</h3><p>خلاصه‌ای از فعالیت‌های اخیر شما</p></div>
+                                <button class="section-link" type="button" data-panel-target="requests">مشاهده درخواست‌ها <i class="bi bi-chevron-left"></i></button>
+                            </div>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="bi bi-tools"></i></div>
+                                    <div class="activity-info"><strong>درخواست تعمیر لوازم خانگی</strong><span>امروز، ساعت ۱۰:۳۰</span></div>
+                                    <span class="status-badge status-waiting">در انتظار پیشنهاد</span>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="bi bi-house-gear"></i></div>
+                                    <div class="activity-info"><strong>درخواست سرویس کولر</strong><span>دیروز</span></div>
+                                    <span class="status-badge status-active">در حال بررسی</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- درخواست‌های من -->
+                    <section class="dashboard-panel" id="panel-requests">
+                        <div class="dashboard-heading">
+                            <div><span class="dashboard-eyebrow">فعالیت‌های خدماتی</span><h2>درخواست‌های من</h2><p>درخواست‌هایی که برای دریافت خدمات ثبت کرده‌ای.</p></div>
+                            <a href="service-request-create.html" class="dashboard-primary-btn"><i class="bi bi-plus-lg"></i> ثبت درخواست</a>
+                        </div>
+                        <div class="dashboard-section">
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="bi bi-tools"></i></div>
+                                    <div class="activity-info"><strong>تعمیر لوازم خانگی</strong><span>ثبت‌شده در امروز</span></div>
+                                    <span class="status-badge status-waiting">در انتظار پیشنهاد</span>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="bi bi-snow"></i></div>
+                                    <div class="activity-info"><strong>سرویس کولر</strong><span>ثبت‌شده در دیروز</span></div>
+                                    <span class="status-badge status-active">در حال بررسی</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- پیشنهادهای من -->
+                    <section class="dashboard-panel" id="panel-offers">
+                        <div class="dashboard-heading"><div><span class="dashboard-eyebrow">فعالیت متخصص</span><h2>پیشنهادهای من</h2><p>پیشنهادهای قیمتی که برای درخواست‌های دیگران ارسال کرده‌ای.</p></div></div>
+                        <div class="role-required-box" data-required-role="specialist">
+                            <i class="bi bi-person-workspace"></i>
+                            <h3>نقش متخصص خدمات فعال نیست</h3>
+                            <p>برای مشاهده و ارسال پیشنهاد به درخواست‌های خدمات، ابتدا نقش متخصص خدمات را فعال کن.</p>
+                            <button type="button" class="dashboard-primary-btn" data-panel-target="roles">مشاهده نقش‌ها</button>
+                        </div>
+                        <div class="dashboard-section" data-role-content="specialist" hidden>
+                            <div class="dashboard-empty"><i class="bi bi-receipt"></i><h3>هنوز پیشنهادی ثبت نکرده‌ای</h3><p>پس از ارسال پیشنهاد برای درخواست‌های خدمات، موارد ثبت‌شده در این قسمت نمایش داده می‌شوند.</p></div>
+                        </div>
+                    </section>
+
+                    <!-- کسب‌وکارهای من -->
+                    <section class="dashboard-panel" id="panel-businesses">
+                        <div class="dashboard-heading"><div><span class="dashboard-eyebrow">مدیریت کسب‌وکار</span><h2>کسب‌وکارهای من</h2><p>کسب‌وکارهایی که در محلی‌جو ثبت کرده‌ای.</p></div><a href="#" class="dashboard-primary-btn"><i class="bi bi-plus-lg"></i> ثبت کسب‌وکار</a></div>
+                        <div class="role-required-box" data-required-role="business">
+                            <i class="bi bi-shop"></i>
+                            <h3>نقش صاحب کسب‌وکار فعال نیست</h3>
+                            <p>برای ثبت و مدیریت کسب‌وکار، ابتدا نقش صاحب کسب‌وکار را فعال کن.</p>
+                            <button type="button" class="dashboard-primary-btn" data-panel-target="roles">مشاهده نقش‌ها</button>
+                        </div>
+                        <div class="dashboard-section" data-role-content="business" hidden>
+                            <div class="dashboard-empty"><i class="bi bi-shop"></i><h3>هنوز کسب‌وکاری ثبت نکرده‌ای</h3><p>بعد از ثبت کسب‌وکار، اطلاعات و وضعیت آن را از این قسمت مدیریت می‌کنی.</p></div>
+                        </div>
+                    </section>
+
+                    <!-- ذخیره شده ها -->
+                    <section class="dashboard-panel" id="panel-saved">
+                        <div class="dashboard-heading"><div><span class="dashboard-eyebrow">علاقه‌مندی‌ها</span><h2>ذخیره‌شده‌ها</h2><p>کسب‌وکارها و مواردی که ذخیره کرده‌ای.</p></div></div>
+                        <div class="saved-list">
+                            <div class="saved-item"><div class="saved-avatar"><i class="bi bi-shop"></i></div><div><strong>تعمیرگاه تخصصی خودرو</strong><span>خدمات خودرو</span></div><a href="#" aria-label="مشاهده"><i class="bi bi-chevron-left"></i></a></div>
+                            <div class="saved-item"><div class="saved-avatar"><i class="bi bi-house"></i></div><div><strong>خدمات فنی ساختمان</strong><span>تعمیرات و تأسیسات</span></div><a href="#" aria-label="مشاهده"><i class="bi bi-chevron-left"></i></a></div>
+                            <div class="saved-item"><div class="saved-avatar"><i class="bi bi-tools"></i></div><div><strong>تعمیرات لوازم خانگی</strong><span>خدمات منزل</span></div><a href="#" aria-label="مشاهده"><i class="bi bi-chevron-left"></i></a></div>
+                        </div>
+                    </section>
+
+                    <!-- نقش ها -->
+                    <section class="dashboard-panel" id="panel-roles">
+                        <div class="dashboard-heading"><div><span class="dashboard-eyebrow">سطح دسترسی</span><h2>نقش‌های من</h2><p>با فعال‌سازی نقش‌های مختلف می‌تونی از امکانات بیشتری استفاده کنی.</p></div></div>
+                        <div class="roles-grid">
+                            <article class="role-card role-default" data-role-card="user">
+                                <div class="role-card-icon"><i class="bi bi-person"></i></div>
+                                <div class="role-card-content"><h3>کاربر عادی</h3><p>ثبت درخواست خدمات، دریافت پیشنهاد متخصصان و ذخیره کسب‌وکارهای موردعلاقه.</p><span class="role-active-label"><i class="bi bi-check-circle-fill"></i> نقش پیش‌فرض</span></div>
+                            </article>
+                            <article class="role-card" data-role-card="specialist">
+                                <div class="role-card-icon"><i class="bi bi-person-workspace"></i></div>
+                                <div class="role-card-content"><h3>متخصص خدمات</h3><p>مشاهده درخواست‌های مرتبط و ارسال پیشنهاد قیمت برای انجام خدمات.</p><button type="button" class="role-toggle-btn" data-activate-role="specialist">فعال‌سازی نقش</button></div>
+                            </article>
+                            <article class="role-card" data-role-card="business">
+                                <div class="role-card-icon"><i class="bi bi-shop"></i></div>
+                                <div class="role-card-content"><h3>صاحب کسب‌وکار</h3><p>ثبت کسب‌وکار، مدیریت اطلاعات، معرفی خدمات و نمایش در نتایج محلی.</p><button type="button" class="role-toggle-btn" data-activate-role="business">فعال‌سازی نقش</button></div>
+                            </article>
+                        </div>
+                    </section>
+                    <!-- احراز هویت -->
+<section class="dashboard-panel" id="panel-verification">
+
+    <div class="dashboard-heading">
+        <div>
+            <span class="dashboard-eyebrow">تأیید اطلاعات هویتی</span>
+            <h2>احراز هویت</h2>
+            <p>برای استفاده از امکانات اصلی محلی‌جو، هویت خود را تأیید کن.</p>
+        </div>
+
+        <button type="button"
+                class="dashboard-primary-btn"
+                data-panel-target="overview">
+            <i class="bi bi-arrow-right"></i>
+            بازگشت به نمای کلی
+        </button>
+    </div>
+
+    <!-- وضعیت فعلی -->
+    <div class="dashboard-section verification-status-card">
+
+        <div class="section-heading">
+            <div>
+                <h3>وضعیت درخواست احراز هویت</h3>
+                <p>آخرین وضعیت بررسی اطلاعات هویتی شما</p>
+            </div>
+
+            <span class="verification-badge verification-unverified"
+                  id="verificationStatusBadge">
+                تأیید نشده
+            </span>
+        </div>
+
+        <div class="verification-status-content">
+            <div class="verification-status-icon" id="verificationStatusIcon">
+            </div>
+
+            <div>
+                <h3 id="verificationStatusTitle">
+                    هنوز احراز هویت نکرده‌اید
+                </h3>
+
+                <p id="verificationStatusDescription">
+                    برای شروع، اطلاعات هویتی خود را در فرم زیر وارد کن.
+                </p>
+            </div>
+        </div>
+
+        <div class="verification-status-meta" id="verificationStatusMeta" hidden>
+            <span>شماره پیگیری:</span>
+            <strong id="verificationTrackingCode">—</strong>
+        </div>
+
+    </div>
+
+    <!-- راهنمای احراز هویت -->
+    <div class="dashboard-section verification-guide">
+
+        <div class="verification-guide-title">
+            <i class="bi bi-info-circle"></i>
+            <strong>قبل از شروع به این نکات توجه کن</strong>
+        </div>
+
+        <ul>
+            <li>اطلاعات باید مطابق مدارک هویتی واقعی شما باشد.</li>
+            <li>کد ملی و تاریخ تولد برای تطبیق اطلاعات استفاده می‌شوند.</li>
+            <li>در صورت نیاز، درخواست شما توسط مدیر سایت بررسی خواهد شد.</li>
+            <li>اطلاعات هویتی شما محرمانه است و فقط برای فرایند احراز هویت استفاده می‌شود.</li>
+        </ul>
+
+    </div>
+
+    <!-- فرم احراز هویت -->
+    <form class="profile-edit-form verification-form"
+          id="verificationForm"
+          novalidate>
+
+        <div class="section-heading">
+            <div>
+                <h3>اطلاعات هویتی</h3>
+                <p>اطلاعات خود را با دقت وارد کن.</p>
+            </div>
+        </div>
+
+        <div class="profile-form-grid">
+
+            <div class="profile-field">
+                <label for="verificationFirstName">نام</label>
+                <input type="text"
+                       id="verificationFirstName"
+                       name="firstName"
+                       autocomplete="given-name"
+                       placeholder="نام خود را وارد کن"
+                       required>
+                <small class="profile-field-error"
+                       id="verificationFirstNameError"></small>
+            </div>
+
+            <div class="profile-field">
+                <label for="verificationLastName">نام خانوادگی</label>
+                <input type="text"
+                       id="verificationLastName"
+                       name="lastName"
+                       autocomplete="family-name"
+                       placeholder="نام خانوادگی خود را وارد کن"
+                       required>
+                <small class="profile-field-error"
+                       id="verificationLastNameError"></small>
+            </div>
+
+            <div class="profile-field">
+                <label for="verificationNationalCode">کد ملی</label>
+                <input type="text"
+                       id="verificationNationalCode"
+                       name="nationalCode"
+                       inputmode="numeric"
+                       maxlength="10"
+                       autocomplete="off"
+                       placeholder="کد ملی ۱۰ رقمی"
+                       dir="ltr"
+                       required>
+                <small class="profile-field-error"
+                       id="verificationNationalCodeError"></small>
+            </div>
+
+            <div class="profile-field">
+                <label for="verificationBirthDate">تاریخ تولد</label>
+                <input
+    type="text"
+    id="verificationBirthDate"
+    class="form-control"
+    placeholder="مثلاً ۱۳۷۵/۰۸/۲۴"
+    autocomplete="off"
+    readonly
+    data-jdp
+    required
+>
+
+<!-- تاریخ تبدیل‌شده به میلادی -->
+<input
+    type="hidden"
+    id="verificationBirthDateGregorian"
+>
+                <small class="profile-field-error"
+                       id="verificationBirthDateError"></small>
+            </div>
+
+        </div>
+
+        <div class="verification-privacy-note">
+            <i class="bi bi-lock-fill"></i>
+            اطلاعات هویتی در این نسخه آزمایشی فقط در حافظه موقت صفحه استفاده می‌شود و به سرور ارسال نمی‌شود.
+        </div>
+
+        <div id="verificationFeedback"
+             class="profile-feedback"
+             role="status"
+             aria-live="polite"></div>
+
+        <button type="submit"
+                class="dashboard-primary-btn"
+                id="submitVerificationBtn">
+
+            <span class="verification-submit-label">
+                <i class="bi bi-shield-check"></i>
+                ارسال اطلاعات برای بررسی
+            </span>
+
+            <span class="verification-submit-loading" hidden>
+                <span class="spinner-border spinner-border-sm"></span>
+                در حال بررسی...
+            </span>
+
+        </button>
+
+    </form>
+
+    <!-- نتیجه و وضعیت بررسی -->
+    <div class="dashboard-section verification-result"
+         id="verificationResult"
+         hidden>
+
+        <div class="verification-result-icon">
+            <i class="bi bi-hourglass-split"></i>
+        </div>
+
+        <h3 id="verificationResultTitle">درخواست شما ثبت شد</h3>
+
+        <p id="verificationResultDescription">
+            اطلاعات شما در انتظار بررسی مدیر است.
+        </p>
+
+    </div>
+
+</section>
+                    <!-- پروفایل -->
+                    <section class="dashboard-panel" id="panel-profile">
+                        <div class="dashboard-heading"><div><span class="dashboard-eyebrow">تنظیمات حساب</span><h2>اطلاعات حساب</h2><p>اطلاعات پایه حساب کاربری خود را مدیریت کن.</p></div></div>
+                        <form class="profile-edit-form" id="profileEditForm" novalidate>
+                            <div class="profile-form-grid">
+                                <div class="profile-field">
+                                    <label for="profileName">نام و نام خانوادگی</label>
+                                    <input type="text" id="profileName" name="name" autocomplete="name" required>
+                                    <small id="profileNameError" class="profile-field-error"></small>
+                                </div>
+                                <div class="profile-field">
+                                    <label for="profilePhone">شماره موبایل</label>
+                                    <input type="tel" id="profilePhone" value="09123456789" disabled>
+                                    <small>شماره موبایل در این نسخه آزمایشی قابل تغییر نیست.</small>
+                                </div>
+                            </div>
+                            <button type="submit" class="dashboard-primary-btn" id="saveProfileBtn">
+                                <span class="save-label"><i class="bi bi-check2"></i> ذخیره تغییرات</span>
+                                <span class="save-loading" hidden><span class="spinner-border spinner-border-sm"></span> در حال ذخیره...</span>
+                            </button>
+                            <div id="profileFeedback" class="profile-feedback" role="status"></div>
+                        </form>
+                    </section>
+
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- فوتر اصلی سایت اینجا قرار می‌گیرد -->
+<footer class="site-footer">
+
+    <!-- Footer Top -->
+    <div class="footer-top">
+        <div class="container">
+
+            <div class="footer-top-content">
+
+                <!-- معرفی سایت -->
+                <div class="footer-intro">
+
+                    <span class="footer-intro-label">
+                        راهنمای کسب‌وکارهای محلی
+                    </span>
+
+                    <h2>
+                        محلی‌جو؛ راهی برای پیدا کردن خدمات و کسب‌وکارهای محلی
+                    </h2>
+
+                    <p>
+                        در محلی‌جو می‌توانی کسب‌وکارهای شهر خودت را پیدا کنی،
+                        با خدمات محلی آشنا شوی و برای انجام کارهایت
+                        با متخصصان ارتباط بگیری.
+                    </p>
+
+                </div>
+
+
+                <!-- لوگو -->
+                <a href="/" class="footer-main-logo"
+                   aria-label="صفحه اصلی محلی‌جو">
+
+                    <img
+                        src="logo/logo.png"
+                        alt="لوگوی محلی‌جو"
+                        loading="lazy"
+                    >
+
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Footer Main -->
+    <div class="footer-main">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <!-- ستون اول: دسترسی سریع -->
+                <nav class="footer-column" aria-label="دسترسی سریع">
+
+                    <h3>دسترسی سریع</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/">صفحه اصلی</a>
+                        </li>
+
+                        <li>
+                            <a href="/businesses">معرفی کسب‌وکارها</a>
+                        </li>
+
+                        <li>
+                            <a href="/categories">دسته‌بندی مشاغل</a>
+                        </li>
+
+                        <li>
+                            <a href="/service-requests">درخواست‌های خدمات</a>
+                        </li>
+
+                        <li>
+                            <a href="/about">درباره محلی‌جو</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون دوم: دسته‌بندی‌ها -->
+                <nav class="footer-column" aria-label="دسته‌بندی مشاغل">
+
+                    <h3>دسته‌بندی مشاغل</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/category/restaurants">رستوران و کافه</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/shops">فروشگاه‌ها</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/technical-services">خدمات فنی</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/beauty">زیبایی و آرایش</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/health">پزشکی و سلامت</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/education">آموزش</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون سوم: ویژه کسب‌وکارها -->
+                <nav class="footer-column" aria-label="خدمات کسب‌وکارها">
+
+                    <h3>ویژه کسب‌وکارها</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/register-business">ثبت کسب‌وکار جدید</a>
+                        </li>
+
+                        <li>
+                            <a href="/advertising">تبلیغات در محلی‌جو</a>
+                        </li>
+
+                        <li>
+                            <a href="/business-guide">راهنمای معرفی کسب‌وکار</a>
+                        </li>
+
+                        <li>
+                            <a href="/service-requests">مشاهده درخواست‌های خدمات</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون چهارم: ارتباط با ما -->
+                <div class="footer-column footer-contact">
+
+                    <h3>ارتباط با محلی‌جو</h3>
+
+                    <p>
+                        پیشنهاد، انتقاد یا سوالی داری؟
+                        خوشحال می‌شویم با ما در ارتباط باشی.
+                    </p>
+
+                    <a href="/contact" class="footer-contact-link">
+                        تماس با ما
+                        <span>←</span>
+                    </a>
+
+                    <!-- شبکه‌های اجتماعی -->
+                    <div class="footer-social">
+
+                        <a href="https://instagram.com/yourpage"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="اینستاگرام محلی‌جو">
+
+                            <i class="bi bi-instagram"></i>
+
+                        </a>
+
+                        <a href="https://t.me/yourpage"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="تلگرام محلی‌جو">
+
+                            <i class="bi bi-telegram"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+
+                <div class="footer-copyright">
+                    <p>
+                        © تمامی حقوق این وب‌سایت برای محلی‌جو محفوظ است.
+                    </p>
+                </div>
+
+                <nav class="footer-legal" aria-label="لینک‌های حقوقی">
+
+                    <a href="/terms">قوانین و مقررات</a>
+
+                    <a href="/privacy">حریم خصوصی</a>
+
+                    <a href="/contact">پشتیبانی</a>
+
+                </nav>
+
+            </div>
+
+        </div>
+    </div>
+
+</footer>
+</body>
+</html>

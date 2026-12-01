@@ -1,0 +1,276 @@
+/* =====================================
+   Service Request Detail - Mobile First
+===================================== */
+.request-detail-page{background:#f8fafc;min-height:65vh;padding:20px 0 45px}
+.detail-breadcrumb{margin-bottom:18px;overflow:hidden}
+.detail-breadcrumb ol{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none;font-size:12px;color:#64748b}
+.detail-breadcrumb li{display:flex;align-items:center;gap:8px}
+.detail-breadcrumb li:not(:last-child)::after{content:"/";color:#cbd5e1}
+.detail-breadcrumb a{color:#64748b;text-decoration:none}.detail-breadcrumb a:hover{color:#2563eb}
+.detail-breadcrumb li:last-child{color:#1e293b;font-weight:700}
+.detail-state-card{min-height:250px;padding:28px 18px;background:#fff;border:1px solid #e8edf3;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:#334155}
+.detail-state-card p{margin:0;color:#64748b;font-size:13px;line-height:1.9}.detail-state-card .spinner-border{width:30px;height:30px}
+.detail-state-icon{width:52px;height:52px;border-radius:16px;background:#eff6ff;color:#2563eb;display:grid;place-items:center;font-size:24px}.detail-state-icon.error{background:#fff1f2;color:#e11d48}
+.detail-main-card,.detail-info-card{background:#fff;border:1px solid #e8edf3;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(15,23,42,.035)}
+.detail-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.detail-category{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700}
+.detail-status{display:inline-flex;align-items:center;gap:7px;color:#0f766e;background:#ecfdf5;border:1px solid #d1fae5;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.detail-status>span{width:7px;height:7px;border-radius:50%;background:#10b981}
+.detail-status.is-closed{background:#f1f5f9;border-color:#e2e8f0;color:#64748b}.detail-status.is-closed>span{background:#94a3b8}
+.detail-title{font-size:19px;line-height:1.8;font-weight:800;color:#172554;margin:17px 0 10px;overflow-wrap:anywhere}
+.detail-meta-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#64748b;font-size:12px}.detail-meta-row span{display:inline-flex;align-items:center;gap:5px}.detail-meta-row i{font-size:14px}.detail-meta-row b{font-weight:700;color:#475569}
+.detail-divider{height:1px;background:#edf1f5;margin:18px 0}
+.detail-content-block+.detail-content-block{margin-top:26px}.detail-content-block h2,.request-facts-card>h2{font-size:15px;font-weight:800;color:#1e293b;margin:0 0 14px;display:flex;align-items:center;gap:8px}.detail-content-block h2 i{color:#2563eb;font-size:17px}
+.detail-description{font-size:13px;line-height:2.25;color:#475569;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.detail-gallery-empty{min-height:110px;border:1px dashed #cbd5e1;border-radius:12px;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#94a3b8;font-size:12px;text-align:center}.detail-gallery-empty i{font-size:27px;color:#cbd5e1}
+.detail-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail-gallery button{display:block;padding:0;border:0;background:none;border-radius:12px;overflow:hidden;aspect-ratio:4/3}.detail-gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-sidebar{display:flex;flex-direction:column;gap:15px}.request-facts-card{padding:18px}.request-facts-card>h2{margin-bottom:20px}
+.fact-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #f1f5f9}.fact-icon{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#f1f5f9;color:#64748b;display:grid;place-items:center;font-size:17px}.fact-item>div{min-width:0;display:flex;flex-direction:column;gap:5px}.fact-item small{font-size:11px;color:#94a3b8}.fact-item strong{font-size:12px;line-height:1.8;color:#334155;overflow-wrap:anywhere}.fact-item .fact-budget{color:#0f766e;font-size:14px}
+.detail-cta-card{padding:20px;background:linear-gradient(145deg,#eff6ff,#f8fafc);border:1px solid #dbeafe;border-radius:16px;text-align:center}.cta-icon{width:48px;height:48px;border-radius:15px;background:#dbeafe;color:#2563eb;display:grid;place-items:center;font-size:22px;margin:0 auto 12px}.detail-cta-card h2{font-size:16px;font-weight:800;color:#1e3a8a;margin:0 0 8px}.detail-cta-card p{font-size:12px;line-height:2;color:#475569;margin:0 0 15px}.detail-cta-card .btn{width:100%;font-size:13px;padding:10px 14px}.detail-cta-card .btn i{margin-right:5px}.detail-cta-card small{display:block;margin-top:12px;color:#64748b;font-size:10px;line-height:1.9}.detail-cta-card small i{margin-left:4px}
+.back-to-list{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px solid #e2e8f0;border-radius:11px;background:#fff;color:#475569;text-decoration:none;font-size:12px;font-weight:700}.back-to-list:hover{color:#2563eb;border-color:#bfdbfe}
+#offersSection{margin-top:18px}.section-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.section-heading-row h2{font-size:16px;font-weight:800;color:#1e293b;margin:0 0 5px}.section-heading-row p{font-size:11px;color:#94a3b8;margin:0;line-height:1.8}.offers-count{flex-shrink:0;padding:6px 9px;border-radius:8px;background:#f1f5f9;color:#475569;font-size:11px;font-weight:700}
+.offers-list{display:flex;flex-direction:column;gap:12px}.offer-card{border:1px solid #edf1f5;border-radius:13px;padding:14px}.offer-card-head{display:flex;align-items:center;gap:10px}.offer-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#eff6ff;color:#2563eb;display:grid;place-items:center;font-size:18px}.offer-provider{min-width:0;flex:1}.offer-provider strong{display:block;color:#334155;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.offer-provider small{display:block;color:#94a3b8;font-size:10px;margin-top:4px}.offer-amount{color:#0f766e;font-size:13px;font-weight:800;white-space:nowrap}.offer-description{font-size:12px;line-height:2;color:#64748b;margin:12px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.offer-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9;color:#94a3b8;font-size:10px}.offer-label{display:inline-flex;align-items:center;gap:5px;color:#64748b}.offer-label i{color:#0d9488}
+.offers-empty{padding:25px 12px;text-align:center;color:#64748b}.offers-empty>span{width:48px;height:48px;display:grid;place-items:center;margin:0 auto 10px;border-radius:14px;background:#f1f5f9;color:#94a3b8;font-size:22px}.offers-empty strong{display:block;color:#334155;font-size:13px}.offers-empty p{font-size:11px;line-height:2;margin:7px auto 0;max-width:340px}
+@media(min-width:768px){.request-detail-page{padding-top:28px}.detail-main-card,.detail-info-card{padding:24px}.detail-title{font-size:22px}.detail-description{font-size:14px}.detail-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:992px){.detail-sidebar{position:sticky;top:20px}.request-detail-page{padding-bottom:65px}.detail-main-card{padding:26px}.detail-title{font-size:23px}.detail-sidebar{gap:16px}#offersSection{margin-top:22px}}
+.offers-preview-note{margin:2px 0 0;text-align:center;color:#94a3b8;font-size:10px;line-height:1.8}
+
+/* ================================
+   متخصصان و پیشنهادهای ثبت‌شده
+================================ */
+
+#offersSection {
+    padding: 22px;
+    border: 1px solid #edf0f4;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(20, 35, 60, 0.045);
+}
+
+/* عنوان بخش */
+
+#offersSection .section-heading-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+#offersSection .section-heading-row h2 {
+    margin: 0 0 7px;
+    color: #202938;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+#offersSection .section-heading-row p {
+    margin: 0;
+    color: #8993a2;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+#offersSection .offers-count {
+    flex-shrink: 0;
+    padding: 7px 11px;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* لیست پیشنهادها */
+
+#offersSection .offers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* کارت پیشنهاد */
+
+#offersSection .request-offer-card {
+    position: relative;
+    padding: 17px;
+    border: 1px solid #edf0f4;
+    border-radius: 14px;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#offersSection .request-offer-card:hover {
+    border-color: #cbdcfb;
+    box-shadow: 0 5px 16px rgba(37, 99, 235, 0.06);
+}
+
+/* سربرگ کارت */
+
+#offersSection .request-offer-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#offersSection .request-offer-card__name {
+    margin: 0;
+    color: #273449;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.7;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* وضعیت احراز هویت */
+
+#offersSection .request-offer-card__verified,
+#offersSection .request-offer-card__unverified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    padding: 5px 9px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+#offersSection .request-offer-card__verified {
+    color: #16834b;
+    background: #eaf8f0;
+}
+
+#offersSection .request-offer-card__verified::before {
+    content: "\f26a";
+    font-family: "bootstrap-icons";
+    font-size: 12px;
+}
+
+#offersSection .request-offer-card__unverified {
+    color: #a16207;
+    background: #fff7e6;
+}
+
+/* توضیحات متخصص */
+
+#offersSection .request-offer-card__description {
+    margin: 0 0 17px;
+    color: #697586;
+    font-size: 12px;
+    line-height: 2;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* قیمت و زمان ثبت */
+
+#offersSection .request-offer-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 13px;
+    border-top: 1px dashed #e8edf3;
+}
+
+#offersSection .request-offer-card__price {
+    color: #16834b;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#offersSection .request-offer-card__date {
+    color: #9aa3af;
+    font-size: 11px;
+}
+
+/* حالت بدون پیشنهاد */
+
+#offersSection .offers-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    text-align: center;
+    border: 1px dashed #dce3ec;
+    border-radius: 13px;
+    background: #fafbfd;
+}
+
+#offersSection .offers-empty > span {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: #eff6ff;
+    color: #3975d7;
+    font-size: 21px;
+}
+
+#offersSection .offers-empty strong {
+    color: #354154;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+#offersSection .offers-empty p {
+    max-width: 300px;
+    margin: 8px 0 0;
+    color: #8993a2;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* موبایل */
+
+@media (max-width: 575.98px) {
+    #offersSection {
+        padding: 17px 14px;
+        border-radius: 15px;
+    }
+
+    #offersSection .section-heading-row {
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    #offersSection .section-heading-row h2 {
+        font-size: 15px;
+    }
+
+    #offersSection .section-heading-row p {
+        font-size: 11px;
+    }
+
+    #offersSection .offers-count {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    #offersSection .request-offer-card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    #offersSection .request-offer-card__name {
+        font-size: 13px;
+    }
+
+    #offersSection .request-offer-card__price {
+        font-size: 13px;
+    }
+}
+
+

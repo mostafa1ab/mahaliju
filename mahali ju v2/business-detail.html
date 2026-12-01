@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/business-detail.css">
+    <script src="js/bootstrap.bundle.js" defer></script>
+    <script src="js/business-detail.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+    <div class="container">
+
+        <div class="header-content">
+
+            <!-- Logo -->
+            <a href="/" class="navbar-brand d-flex align-items-center gap-2">
+                <img src="logo/logo.png" alt="لوگوی محلی‌جو">
+            </a>
+
+            <!-- Search -->
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input
+                    type="search"
+                    placeholder="جستجوی کسب‌وکار یا خدمات..."
+                >
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <a href="#">صفحه اصلی</a>
+                <a href="#">دسته‌بندی‌ها</a>
+                <a href="#">کسب‌وکارها</a>
+                <a href="#">درباره ما</a>
+            </nav>
+
+            <!-- Desktop Actions -->
+            <div class="desktop-actions">
+                <a href="#" class="btn btn-outline-primary">ورود</a>
+                <a href="#" class="btn btn-primary">ثبت کسب‌وکار</a>
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+<nav class="mobile-bottom-nav">
+
+    <a href="/" class="bottom-item ">
+        <svg viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        <span>خانه</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="8" height="8" rx="2"/>
+            <rect x="13" y="3" width="8" height="8" rx="2"/>
+            <rect x="3" y="13" width="8" height="8" rx="2"/>
+            <rect x="13" y="13" width="8" height="8" rx="2"/>
+        </svg>
+        <span>دسته‌ها</span>
+    </a>
+
+    <a href="#" class="bottom-item add-business">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v8M8 12h8"/>
+        </svg>
+        <span>افزودن</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="7" width="18" height="14" rx="2"/>
+            <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+        </svg>
+        <span>کسب‌وکارها</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+        <span>پروفایل</span>
+    </a>
+
+</nav>
+
+<main>
+
+        <section class="business-page">
+            <div class="container">
+
+                <!-- Breadcrumb -->
+                <nav class="business-breadcrumb" aria-label="مسیر صفحه">
+                    <ol>
+                        <li>
+                            <a href="/">صفحه اصلی</a>
+                        </li>
+
+                        <li>
+                            <a href="/businesses">کسب‌وکارها</a>
+                        </li>
+
+                        <li>
+                            <a href="/categories/cafe">کافه و رستوران</a>
+                        </li>
+
+                        <li aria-current="page">
+                            کافه ویونا
+                        </li>
+                    </ol>
+                </nav>
+
+                <!-- Business Introduction -->
+                <article class="business-hero">
+
+                    <div class="business-hero-main">
+
+                        <!-- Business Logo -->
+                        <div class="business-logo">
+                            <img
+                                src="logo/logo.png"
+                                alt="لوگوی کافه ویونا"
+                                width="120"
+                                height="120"
+                            >
+                        </div>
+
+                        <!-- Business Information -->
+                        <div class="business-info">
+
+                            <div class="business-title-row">
+
+                                <h1>کافه ویونا</h1>
+
+                                <span class="business-status is-open">
+                                    <span class="status-dot"></span>
+                                    اکنون باز است
+                                </span>
+
+                            </div>
+
+                            <a href="/categories/cafe" class="business-category">
+                                کافه و رستوران
+                            </a>
+
+                            <div class="business-location">
+
+                                <span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/>
+                                        <circle cx="12" cy="9" r="2.5"/>
+                                    </svg>
+
+                                    زنجان، سعدی جنوبی
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Action Buttons -->
+                    
+<!-- Business Sidebar -->
+<div class="business-hero-sidebar">
+
+    <!-- Action Buttons -->
+    <div class="business-actions">
+
+        <a href="tel:02433333333"
+           class="business-action-btn call-btn">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/>
+            </svg>
+
+            تماس با کسب‌وکار
+        </a>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Zanjan"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="business-action-btn direction-btn">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 11 18-8-8 18-2-8-8-2Z"/>
+                <path d="m11 13 4-4"/>
+            </svg>
+
+            مسیریابی
+        </a>
+
+        <button type="button"
+                class="business-action-btn share-btn"
+                id="shareBusiness">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
+            </svg>
+
+            اشتراک‌گذاری
+        </button>
+
+    </div>
+
+    <!-- Full Address -->
+    <div class="business-full-address">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+
+        <span>
+            زنجان، خیابان سعدی، روبه‌روی پارک ملت، کافه ویونا
+        </span>
+
+    </div>
+
+</div>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- بخش‌های بعدی صفحه جزئیات اینجا قرار می‌گیرند -->
+
+<section class="business-contact-section">
+
+    
+<div class="business-section-heading">
+    <div class="section-title-content">
+        <span class="section-title-icon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="21" height="21" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                19.79 19.79 0 0 1-8.63-3.07
+                19.5 19.5 0 0 1-6-6
+                19.79 19.79 0 0 1-3.07-8.67
+                A2 2 0 0 1 4.11 2h3
+                a2 2 0 0 1 2 1.72
+                c.12.96.36 1.9.7 2.8
+                a2 2 0 0 1-.45 2.11L8.09 9.91
+                a16 16 0 0 0 6 6l1.27-1.27
+                a2 2 0 0 1 2.11-.45
+                c.9.34 1.84.58 2.8.7
+                A2 2 0 0 1 22 16.92z"/>
+            </svg>
+        </span>
+
+        <div>
+            <h2>اطلاعات تماس و ساعات کاری</h2>
+            <p>راه‌های ارتباطی و زمان فعالیت کافه ویونا</p>
+        </div>
+    </div>
+</div>
+
+
+    <div class="business-contact-card">
+
+        <div class="business-contact-grid">
+
+            <!-- شماره‌های تماس -->
+            <div class="contact-item contact-phones">
+
+                <h3>
+                    <span class="contact-icon">☎</span>
+                    شماره‌های تماس
+                </h3>
+
+                <div class="contact-links">
+                    <a href="tel:02433333333" class="contact-link">
+                        <span>024-33333333</span>
+                        <span class="contact-link-label">تماس</span>
+                    </a>
+
+                    <a href="tel:09123456789" class="contact-link">
+                        <span>0912-345-6789</span>
+                        <span class="contact-link-label">تماس</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- ساعات کاری -->
+            <div class="contact-item contact-hours">
+
+                <h3>
+                    <span class="contact-icon">◷</span>
+                    ساعات کاری
+                </h3>
+
+                <div class="working-hours">
+
+                    <div class="working-day">
+                        <span>شنبه</span>
+                        <span>۸:۰۰ تا ۲۳:۰۰</span>
+                    </div>
+
+                    <div class="working-day">
+                        <span>یکشنبه</span>
+                        <span>۸:۰۰ تا ۲۳:۰۰</span>
+                    </div>
+
+                    <div class="working-day">
+                        <span>دوشنبه</span>
+                        <span>۸:۰۰ تا ۲۳:۰۰</span>
+                    </div>
+
+                    <div class="working-day">
+                        <span>سه‌شنبه</span>
+                        <span>۸:۰۰ تا ۲۳:۰۰</span>
+                    </div>
+
+                    <div class="working-day">
+                        <span>چهارشنبه</span>
+                        <span>۸:۰۰ تا ۲۳:۰۰</span>
+                    </div>
+
+                    <div class="working-day">
+                        <span>پنجشنبه</span>
+                        <span>۹:۰۰ تا ۲۳:۰۰</span>
+                    </div>
+
+                    <div class="working-day">
+                        <span>جمعه</span>
+                        <span class="closed-day">تعطیل</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- شبکه‌های اجتماعی -->
+            <div class="contact-item contact-social">
+
+                <h3>
+                    <span class="contact-icon">◎</span>
+                    راه‌های ارتباطی
+                </h3>
+
+                <div class="social-links">
+
+                    <a href="https://instagram.com/" target="_blank"
+                       rel="noopener noreferrer" class="social-link">
+                        <span class="social-symbol">IG</span>
+                        <span>اینستاگرام</span>
+                    </a>
+
+                    <a href="https://t.me/" target="_blank"
+                       rel="noopener noreferrer" class="social-link">
+                        <span class="social-symbol">TG</span>
+                        <span>تلگرام</span>
+                    </a>
+
+                    <a href="https://wa.me/989123456789" target="_blank"
+                       rel="noopener noreferrer" class="social-link">
+                        <span class="social-symbol">WA</span>
+                        <span>واتساپ</span>
+                    </a>
+
+                    <a href="#" class="social-link">
+                        <span class="social-symbol">WEB</span>
+                        <span>وب‌سایت</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="business-description-section"
+         aria-labelledby="business-description-title">
+
+    <!-- عنوان بخش -->
+    <div class="business-section-heading">
+        <div class="section-title-content">
+
+            <span class="section-title-icon">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="21" height="21" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                    <path d="M8 7h8"/>
+                    <path d="M8 11h8"/>
+                </svg>
+            </span>
+
+            <div>
+                <h2 id="business-description-title">
+                    معرفی و توضیحات کافه ویونا
+                </h2>
+                <p>با این مجموعه بیشتر آشنا شوید</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- محتوای معرفی کسب‌وکار -->
+    <article class="business-description-card">
+
+        <div class="business-description-content">
+
+            <h3>درباره کافه ویونا</h3>
+
+            <p>
+                کافه ویونا یکی از کافه‌های شهر زنجان است که با هدف
+                فراهم کردن فضایی مناسب برای دورهمی، استراحت و لذت بردن
+                از نوشیدنی‌ها و خوراکی‌های متنوع فعالیت می‌کند.
+                در این مجموعه می‌توانید لحظاتی خوش را در کنار دوستان
+                و خانواده خود سپری کنید.
+            </p>
+
+            <details class="business-description-details">
+
+                <summary>
+                    <span class="read-more-text">مشاهده بیشتر</span>
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="17" height="17" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                </summary>
+
+                <div class="business-description-extra">
+
+                    <h3>ویژگی‌ها و امکانات کافه</h3>
+
+                    <p>
+                        این قسمت می‌تواند شامل توضیحاتی درباره فضای
+                        داخلی، امکانات، شرایط پذیرایی و ویژگی‌های
+                        خاص مجموعه باشد. اطلاعات این بخش باید بر اساس
+                        امکانات واقعی کسب‌وکار نوشته شود.
+                    </p>
+
+                    <h3>خدمات و محصولات</h3>
+
+                    <p>
+                        در این قسمت خدمات و محصولات اصلی کافه معرفی
+                        می‌شوند تا کاربران پیش از مراجعه با گزینه‌های
+                        موجود آشنا شوند.
+                    </p>
+
+                </div>
+
+            </details>
+
+        </div>
+
+        <!-- ویژگی‌های کسب‌وکار -->
+        <div class="business-features">
+
+            <h3>ویژگی‌ها و امکانات</h3>
+
+            <ul class="business-feature-list">
+
+                <li>
+                    <span class="feature-check">✓</span>
+                    فضای مناسب دورهمی
+                </li>
+
+                <li>
+                    <span class="feature-check">✓</span>
+                    محیط دوستانه
+                </li>
+
+                <li>
+                    <span class="feature-check">✓</span>
+                    دسترسی مناسب
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- خدمات اصلی -->
+        <div class="business-services">
+
+            <h3>خدمات و محصولات</h3>
+
+            <ul class="business-service-list">
+                <li>انواع قهوه و نوشیدنی گرم</li>
+                <li>نوشیدنی‌های سرد</li>
+                <li>انواع کیک و دسر</li>
+            </ul>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- Business Gallery -->
+<section class="business-gallery-section" aria-labelledby="business-gallery-title">
+
+    <div class="business-section-heading">
+
+        <div class="section-title-content">
+
+            <div class="section-title-icon">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="23"
+                     height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <path d="m21 15-5-5L5 21"></path>
+
+                </svg>
+            </div>
+
+            <div>
+                <h2 id="business-gallery-title">تصاویر کافه ویونا</h2>
+                <p>نگاهی به فضای داخلی و محصولات مجموعه</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- تصاویر توسط JavaScript ساخته می‌شوند -->
+    <div class="business-gallery" id="businessGallery"></div>
+
+</section>
+
+
+<!-- Gallery Modal -->
+<div class="modal fade"
+     id="businessGalleryModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+        <div class="modal-content gallery-modal-content">
+
+            <!-- Close Button -->
+            <button type="button"
+                    class="gallery-modal-close"
+                    data-bs-dismiss="modal"
+                    aria-label="بستن">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="22"
+                     height="22"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+
+                </svg>
+
+            </button>
+
+
+            <!-- Image Viewer -->
+            <div class="gallery-viewer">
+
+                <!-- Previous -->
+                <button type="button"
+                        class="gallery-nav gallery-prev"
+                        id="galleryPrev"
+                        aria-label="تصویر قبلی">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="m15 18-6-6 6-6"></path>
+
+                    </svg>
+
+                </button>
+
+
+                <!-- Main Image -->
+                <img src=""
+                     alt=""
+                     id="galleryModalImage"
+                     class="gallery-modal-image">
+
+
+                <!-- Next -->
+                <button type="button"
+                        class="gallery-nav gallery-next"
+                        id="galleryNext"
+                        aria-label="تصویر بعدی">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="m9 18 6-6-6-6"></path>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+
+            <!-- Image Counter -->
+            <div class="gallery-counter" id="galleryCounter">
+                1 / 1
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- Business Reviews -->
+<section class="business-reviews-section" aria-labelledby="business-reviews-title">
+
+    <!-- Section Heading -->
+    <div class="business-section-heading">
+        <div class="section-title-content">
+
+            <div class="section-title-icon">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="23" height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+                    <path d="m12 7 1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z"></path>
+                </svg>
+            </div>
+
+            <div>
+                <h2 id="business-reviews-title">نظرات و امتیاز کاربران</h2>
+                <p>تجربه و دیدگاه مشتریان درباره این کسب‌وکار</p>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="business-reviews-card">
+
+        <!-- Rating Summary -->
+        <div class="reviews-summary">
+
+            <div class="reviews-score">
+                <strong>۴.۸</strong>
+
+                <div class="reviews-stars" aria-label="امتیاز ۴.۸ از ۵">
+                    <span>★</span>
+                    <span>★</span>
+                    <span>★</span>
+                    <span>★</span>
+                    <span class="half-star">★</span>
+                </div>
+
+                <span class="reviews-count">از ۱۲۴ نظر</span>
+            </div>
+
+
+            <div class="reviews-breakdown">
+
+                <div class="rating-row">
+                    <span>۵</span>
+                    <div class="rating-progress">
+                        <span style="width: 75%"></span>
+                    </div>
+                    <small>۹۳</small>
+                </div>
+
+                <div class="rating-row">
+                    <span>۴</span>
+                    <div class="rating-progress">
+                        <span style="width: 15%"></span>
+                    </div>
+                    <small>۱۹</small>
+                </div>
+
+                <div class="rating-row">
+                    <span>۳</span>
+                    <div class="rating-progress">
+                        <span style="width: 6%"></span>
+                    </div>
+                    <small>۷</small>
+                </div>
+
+                <div class="rating-row">
+                    <span>۲</span>
+                    <div class="rating-progress">
+                        <span style="width: 3%"></span>
+                    </div>
+                    <small>۳</small>
+                </div>
+
+                <div class="rating-row">
+                    <span>۱</span>
+                    <div class="rating-progress">
+                        <span style="width: 2%"></span>
+                    </div>
+                    <small>۲</small>
+                </div>
+
+            </div>
+
+            <div class="reviews-summary-action">
+                <button type="button" class="write-review-btn" id="openReviewForm">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="18" height="18"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                    </svg>
+                    ثبت نظر جدید
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- Review Form -->
+        <form class="review-form" id="reviewForm" hidden>
+
+            <h3>نظر شما درباره این کسب‌وکار چیست؟</h3>
+
+            <label class="review-form-label">امتیاز شما</label>
+
+            <div class="review-rating-input" id="reviewRatingInput">
+                <button type="button" data-rating="1" aria-label="۱ ستاره">★</button>
+                <button type="button" data-rating="2" aria-label="۲ ستاره">★</button>
+                <button type="button" data-rating="3" aria-label="۳ ستاره">★</button>
+                <button type="button" data-rating="4" aria-label="۴ ستاره">★</button>
+                <button type="button" data-rating="5" aria-label="۵ ستاره">★</button>
+            </div>
+
+            <input type="hidden" id="selectedRating" value="0">
+
+            <label class="review-form-label" for="reviewText">
+                متن نظر
+            </label>
+
+            <textarea id="reviewText"
+                      rows="4"
+                      placeholder="تجربه خود را درباره این کسب‌وکار بنویسید..."
+                      required></textarea>
+
+            <div class="review-form-actions">
+                <button type="button" class="review-cancel-btn" id="closeReviewForm">
+                    انصراف
+                </button>
+
+                <button type="submit" class="review-submit-btn">
+                    ثبت نظر
+                </button>
+            </div>
+
+            <p class="review-form-message" id="reviewFormMessage" aria-live="polite"></p>
+
+        </form>
+
+
+        <!-- Reviews Header -->
+        <div class="reviews-list-header">
+
+            <h3>نظرات کاربران</h3>
+
+            <select id="reviewSort" aria-label="مرتب‌سازی نظرات">
+                <option value="newest">جدیدترین</option>
+                <option value="highest">بیشترین امتیاز</option>
+                <option value="lowest">کمترین امتیاز</option>
+            </select>
+
+        </div>
+
+
+        <!-- Reviews List -->
+        <div class="reviews-list" id="reviewsList">
+
+            <!-- Review 1 -->
+            <article class="review-item" data-rating="5" data-date="3">
+
+                <div class="review-user">
+
+                    <div class="review-avatar">ع</div>
+
+                    <div class="review-user-info">
+                        <h4>علی رضایی</h4>
+                        <span>۳ روز پیش</span>
+                    </div>
+
+                    <div class="review-item-stars">★★★★★</div>
+
+                </div>
+
+                <p class="review-text">
+                    محیط خیلی خوبی داشت و کیفیت قهوه‌ها عالی بود.
+                    برخورد پرسنل هم بسیار مناسب بود.
+                </p>
+
+            </article>
+
+
+            <!-- Review 2 -->
+            <article class="review-item" data-rating="4" data-date="7">
+
+                <div class="review-user">
+
+                    <div class="review-avatar avatar-blue">م</div>
+
+                    <div class="review-user-info">
+                        <h4>محمد احمدی</h4>
+                        <span>یک هفته پیش</span>
+                    </div>
+
+                    <div class="review-item-stars">★★★★☆</div>
+
+                </div>
+
+                <p class="review-text">
+                    فضای آرام و دنجی داره. کیفیت نوشیدنی‌ها خوب بود،
+                    فقط زمان آماده شدن سفارش کمی طولانی شد.
+                </p>
+
+            </article>
+
+
+            <!-- Review 3 -->
+            <article class="review-item" data-rating="5" data-date="12">
+
+                <div class="review-user">
+
+                    <div class="review-avatar avatar-purple">ن</div>
+
+                    <div class="review-user-info">
+                        <h4>نگار محمدی</h4>
+                        <span>۱۲ روز پیش</span>
+                    </div>
+
+                    <div class="review-item-stars">★★★★★</div>
+
+                </div>
+
+                <p class="review-text">
+                    یکی از کافه‌های خوب زنجانه. طراحی داخلی زیبا و
+                    برخورد کارکنان بسیار خوب بود.
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <button type="button" class="show-more-reviews" id="showMoreReviews">
+            مشاهده همه نظرات
+            <span>←</span>
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- Similar Businesses Section -->
+<section class="similar-businesses-section">
+
+    <div class="business-section-heading">
+
+        <div class="business-section-heading-icon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="24"
+                 height="24"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l8-4v18"/>
+                <path d="M19 21V11l-6-4"/>
+                <path d="M9 9v.01"/>
+                <path d="M9 12v.01"/>
+                <path d="M9 15v.01"/>
+                <path d="M9 18v.01"/>
+                <path d="M16 13v.01"/>
+                <path d="M16 16v.01"/>
+                <path d="M16 19v.01"/>
+
+            </svg>
+        </div>
+
+        <div class="business-section-heading-content" style="padding: 0 10px;">
+
+            <h2>کسب‌وکارهای مشابه</h2>
+
+            <p>
+                کسب‌وکارهای مرتبط و کافی‌شاپ‌های دیگر در زنجان
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="similar-businesses-grid">
+
+        <!-- Business Card 1 -->
+        <article class="similar-business-card">
+
+            <a href="#" class="similar-business-image">
+
+                <img src="assest/banners/baner1.png"
+                     alt="کافی‌شاپ نمونه در زنجان"
+                     loading="lazy">
+
+                <span class="similar-business-category">
+                    کافی‌شاپ
+                </span>
+
+            </a>
+
+            <div class="similar-business-content">
+
+                <h3>
+                    <a href="#">
+                        کافه لمیز زنجان
+                    </a>
+                </h3>
+
+                <div class="similar-business-location">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="16"
+                         height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+
+                    </svg>
+
+                    <span>زنجان، سعدی شمالی</span>
+
+                </div>
+
+                <p class="similar-business-description">
+                    ارائه انواع قهوه، نوشیدنی‌های سرد و گرم و میان‌وعده در محیطی آرام و دلنشین.
+                </p>
+
+                <div class="similar-business-footer">
+
+                    <div class="similar-business-rating">
+
+                        <span class="rating-star">★</span>
+                        <span>۴.۶</span>
+
+                    </div>
+
+                    <a href="#" class="similar-business-link">
+                        مشاهده جزئیات
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="16"
+                             height="16"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="m15 18-6-6 6-6"/>
+
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- Business Card 2 -->
+        <article class="similar-business-card">
+
+            <a href="#" class="similar-business-image">
+
+                <img src="assest/banners/baner1.png"
+                     alt="کافه دیگر در زنجان"
+                     loading="lazy">
+
+                <span class="similar-business-category">
+                    کافی‌شاپ
+                </span>
+
+            </a>
+
+            <div class="similar-business-content">
+
+                <h3>
+                    <a href="#">
+                        کافه رستوران آریا
+                    </a>
+                </h3>
+
+                <div class="similar-business-location">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="16"
+                         height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+
+                    </svg>
+
+                    <span>زنجان، خیابان سعدی</span>
+
+                </div>
+
+                <p class="similar-business-description">
+                    کافه رستورانی با منوی متنوع شامل انواع نوشیدنی، غذا و دسرهای خوش‌طعم.
+                </p>
+
+                <div class="similar-business-footer">
+
+                    <div class="similar-business-rating">
+
+                        <span class="rating-star">★</span>
+                        <span>۴.۸</span>
+
+                    </div>
+
+                    <a href="#" class="similar-business-link">
+                        مشاهده جزئیات
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="16"
+                             height="16"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="m15 18-6-6 6-6"/>
+
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- Business Card 3 -->
+        <article class="similar-business-card">
+
+            <a href="#" class="similar-business-image">
+
+                <img src="assest/banners/baner1.png"
+                     alt="کافی‌شاپ در شهر زنجان"
+                     loading="lazy">
+
+                <span class="similar-business-category">
+                    کافی‌شاپ
+                </span>
+
+            </a>
+
+            <div class="similar-business-content">
+
+                <h3>
+                    <a href="#">
+                        کافه دنج
+                    </a>
+                </h3>
+
+                <div class="similar-business-location">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="16"
+                         height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+
+                    </svg>
+
+                    <span>زنجان، خیابان امام</span>
+
+                </div>
+
+                <p class="similar-business-description">
+                    فضایی مناسب برای دورهمی و قرارهای دوستانه با انواع قهوه و نوشیدنی.
+                </p>
+
+                <div class="similar-business-footer">
+
+                    <div class="similar-business-rating">
+
+                        <span class="rating-star">★</span>
+                        <span>۴.۵</span>
+
+                    </div>
+
+                    <a href="#" class="similar-business-link">
+                        مشاهده جزئیات
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="16"
+                             height="16"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="m15 18-6-6 6-6"/>
+
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- Business Card 4 -->
+        <article class="similar-business-card">
+
+            <a href="#" class="similar-business-image">
+
+                <img src="assest/banners/baner1.png"
+                     alt="کافه و نوشیدنی در زنجان"
+                     loading="lazy">
+
+                <span class="similar-business-category">
+                    کافی‌شاپ
+                </span>
+
+            </a>
+
+            <div class="similar-business-content">
+
+                <h3>
+                    <a href="#">
+                        کافه کلاسیک
+                    </a>
+                </h3>
+
+                <div class="similar-business-location">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="16"
+                         height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+
+                    </svg>
+
+                    <span>زنجان، بلوار آزادی</span>
+
+                </div>
+
+                <p class="similar-business-description">
+                    ارائه انواع نوشیدنی‌های گرم و سرد و دسر در محیطی مدرن و صمیمی.
+                </p>
+
+                <div class="similar-business-footer">
+
+                    <div class="similar-business-rating">
+
+                        <span class="rating-star">★</span>
+                        <span>۴.۷</span>
+
+                    </div>
+
+                    <a href="#" class="similar-business-link">
+                        مشاهده جزئیات
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="16"
+                             height="16"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="m15 18-6-6 6-6"/>
+
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+    <!-- فوتر اصلی سایت اینجا قرار می‌گیرد -->
+<footer class="site-footer">
+
+    <!-- Footer Top -->
+    <div class="footer-top">
+        <div class="container">
+
+            <div class="footer-top-content">
+
+                <!-- معرفی سایت -->
+                <div class="footer-intro">
+
+                    <span class="footer-intro-label">
+                        راهنمای کسب‌وکارهای محلی
+                    </span>
+
+                    <h2>
+                        محلی‌جو؛ راهی برای پیدا کردن خدمات و کسب‌وکارهای محلی
+                    </h2>
+
+                    <p>
+                        در محلی‌جو می‌توانی کسب‌وکارهای شهر خودت را پیدا کنی،
+                        با خدمات محلی آشنا شوی و برای انجام کارهایت
+                        با متخصصان ارتباط بگیری.
+                    </p>
+
+                </div>
+
+
+                <!-- لوگو -->
+                <a href="/" class="footer-main-logo"
+                   aria-label="صفحه اصلی محلی‌جو">
+
+                    <img
+                        src="logo/logo.png"
+                        alt="لوگوی محلی‌جو"
+                        loading="lazy"
+                    >
+
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Footer Main -->
+    <div class="footer-main">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <!-- ستون اول: دسترسی سریع -->
+                <nav class="footer-column" aria-label="دسترسی سریع">
+
+                    <h3>دسترسی سریع</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/">صفحه اصلی</a>
+                        </li>
+
+                        <li>
+                            <a href="/businesses">معرفی کسب‌وکارها</a>
+                        </li>
+
+                        <li>
+                            <a href="/categories">دسته‌بندی مشاغل</a>
+                        </li>
+
+                        <li>
+                            <a href="/service-requests">درخواست‌های خدمات</a>
+                        </li>
+
+                        <li>
+                            <a href="/about">درباره محلی‌جو</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون دوم: دسته‌بندی‌ها -->
+                <nav class="footer-column" aria-label="دسته‌بندی مشاغل">
+
+                    <h3>دسته‌بندی مشاغل</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/category/restaurants">رستوران و کافه</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/shops">فروشگاه‌ها</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/technical-services">خدمات فنی</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/beauty">زیبایی و آرایش</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/health">پزشکی و سلامت</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/education">آموزش</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون سوم: ویژه کسب‌وکارها -->
+                <nav class="footer-column" aria-label="خدمات کسب‌وکارها">
+
+                    <h3>ویژه کسب‌وکارها</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/register-business">ثبت کسب‌وکار جدید</a>
+                        </li>
+
+                        <li>
+                            <a href="/advertising">تبلیغات در محلی‌جو</a>
+                        </li>
+
+                        <li>
+                            <a href="/business-guide">راهنمای معرفی کسب‌وکار</a>
+                        </li>
+
+                        <li>
+                            <a href="/service-requests">مشاهده درخواست‌های خدمات</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون چهارم: ارتباط با ما -->
+                <div class="footer-column footer-contact">
+
+                    <h3>ارتباط با محلی‌جو</h3>
+
+                    <p>
+                        پیشنهاد، انتقاد یا سوالی داری؟
+                        خوشحال می‌شویم با ما در ارتباط باشی.
+                    </p>
+
+                    <a href="/contact" class="footer-contact-link">
+                        تماس با ما
+                        <span>←</span>
+                    </a>
+
+                    <!-- شبکه‌های اجتماعی -->
+                    <div class="footer-social">
+
+                        <a href="https://instagram.com/yourpage"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="اینستاگرام محلی‌جو">
+
+                            <i class="bi bi-instagram"></i>
+
+                        </a>
+
+                        <a href="https://t.me/yourpage"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="تلگرام محلی‌جو">
+
+                            <i class="bi bi-telegram"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+
+                <div class="footer-copyright">
+                    <p>
+                        © تمامی حقوق این وب‌سایت برای محلی‌جو محفوظ است.
+                    </p>
+                </div>
+
+                <nav class="footer-legal" aria-label="لینک‌های حقوقی">
+
+                    <a href="/terms">قوانین و مقررات</a>
+
+                    <a href="/privacy">حریم خصوصی</a>
+
+                    <a href="/contact">پشتیبانی</a>
+
+                </nav>
+
+            </div>
+
+        </div>
+    </div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- استایل‌های مشترک -->
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <!-- استایل اختصاصی صفحه -->
+    <link rel="stylesheet" href="css/service-request-create.css">
+    <script src="js/bootstrap.bundle.js" defer></script>
+    <script src="js/service-request-create.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+
+        <div class="header-content">
+
+            <!-- Logo -->
+            <a href="/" class="navbar-brand d-flex align-items-center gap-2">
+                <img src="logo/logo.png" alt="لوگوی محلی‌جو">
+            </a>
+
+            <!-- Search -->
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input
+                    type="search"
+                    placeholder="جستجوی کسب‌وکار یا خدمات..."
+                >
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <a href="#">صفحه اصلی</a>
+                <a href="#">دسته‌بندی‌ها</a>
+                <a href="#">کسب‌وکارها</a>
+                <a href="#">درباره ما</a>
+            </nav>
+
+            <!-- Desktop Actions -->
+            <div class="desktop-actions">
+                <a href="#" class="btn btn-outline-primary">ورود</a>
+                <a href="#" class="btn btn-primary">ثبت کسب‌وکار</a>
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+<nav class="mobile-bottom-nav">
+
+    <a href="/" class="bottom-item ">
+        <svg viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        <span>خانه</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="8" height="8" rx="2"/>
+            <rect x="13" y="3" width="8" height="8" rx="2"/>
+            <rect x="3" y="13" width="8" height="8" rx="2"/>
+            <rect x="13" y="13" width="8" height="8" rx="2"/>
+        </svg>
+        <span>دسته‌ها</span>
+    </a>
+
+    <a href="#" class="bottom-item add-business">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v8M8 12h8"/>
+        </svg>
+        <span>افزودن</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="7" width="18" height="14" rx="2"/>
+            <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+        </svg>
+        <span>کسب‌وکارها</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+        <span>پروفایل</span>
+    </a>
+
+</nav>
+
+<!-- محتوای صفحه -->
+    <main class="service-request-page">
+
+        <div class="container">
+
+            <!-- معرفی صفحه -->
+            <section class="request-intro">
+                <div class="request-intro-content">
+                    <span class="request-eyebrow">
+                        <i class="bi bi-clipboard-check"></i>
+                        ثبت درخواست خدمات
+                    </span>
+
+                    <h1>چه کاری برات انجام بدیم؟</h1>
+
+                    <p>
+                        درخواستت رو ثبت کن تا متخصصان مرتبط با نیازت،
+                        پیشنهادها و قیمت‌های خودشون رو برات ارسال کنن.
+                    </p>
+                </div>
+
+                <div class="request-intro-icon">
+                    <i class="bi bi-tools"></i>
+                </div>
+            </section>
+
+            <!-- پیام ورود -->
+            <div class="request-login-alert" id="loginAlert" hidden>
+                <i class="bi bi-info-circle"></i>
+                <span>برای ثبت درخواست ابتدا باید وارد حساب کاربری خودت بشی.</span>
+                <a href="login.html" id="loginLink">ورود به حساب</a>
+            </div>
+
+            <!-- پیام وضعیت احراز هویت -->
+            <div class="request-login-alert" id="requestVerificationAlert" hidden>
+                <i class="bi bi-shield-lock"></i>
+                <span data-verification-message>برای ثبت درخواست خدمات، ابتدا باید احراز هویت خود را تکمیل کنی.</span>
+                <a href="dashboard.html?panel=verification">رفتن به بخش احراز هویت</a>
+            </div>
+
+            <div class="request-layout">
+
+                <!-- فرم اصلی -->
+                <section class="request-form-card">
+
+                    <div class="request-form-heading">
+                        <div>
+                            <h2>اطلاعات درخواست</h2>
+                            <p>لطفاً اطلاعات زیر رو با دقت تکمیل کن.</p>
+                        </div>
+
+                        <span class="required-hint">
+                            <span>*</span>
+                            فیلدهای ضروری
+                        </span>
+                    </div>
+
+                    <form id="serviceRequestForm" novalidate>
+
+                        <!-- مرحله اول: موضوع درخواست -->
+                        <section class="form-section">
+
+                            <div class="form-section-title">
+                                <span class="section-number">۱</span>
+                                <div>
+                                    <h3>موضوع درخواست</h3>
+                                    <p>مشخص کن به چه خدمتی نیاز داری.</p>
+                                </div>
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-12 col-md-6">
+                                    <label for="category" class="form-label">
+                                        دسته‌بندی اصلی <span>*</span>
+                                    </label>
+
+                                    <select id="category" name="category" class="form-select" required>
+                                        <option value="">انتخاب دسته‌بندی</option>
+                                        <option value="home">خدمات ساختمان و منزل</option>
+                                        <option value="auto">خدمات خودرو</option>
+                                        <option value="digital">کامپیوتر و خدمات دیجیتال</option>
+                                        <option value="education">آموزش و تدریس</option>
+                                        <option value="beauty">زیبایی و سلامت</option>
+                                        <option value="other">سایر خدمات</option>
+                                    </select>
+
+                                    <div class="invalid-feedback">لطفاً دسته‌بندی را انتخاب کن.</div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label for="subcategory" class="form-label">
+                                        زیر دسته <span>*</span>
+                                    </label>
+
+                                    <select id="subcategory" name="subcategory" class="form-select" required disabled>
+                                        <option value="">ابتدا دسته‌بندی را انتخاب کن</option>
+                                    </select>
+
+                                    <div class="invalid-feedback">لطفاً زیر دسته را انتخاب کن.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="requestTitle" class="form-label">
+                                        عنوان درخواست <span>*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="requestTitle"
+                                        name="title"
+                                        class="form-control"
+                                        placeholder="مثلاً تعمیر کولر گازی منزل"
+                                        maxlength="100"
+                                        required
+                                    >
+
+                                    <div class="field-hint">
+                                        عنوانی کوتاه و واضح برای درخواستت بنویس.
+                                        <span id="titleCounter">۰ / ۱۰۰</span>
+                                    </div>
+
+                                    <div class="invalid-feedback">عنوان درخواست باید حداقل ۵ کاراکتر باشد.</div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <div class="form-divider"></div>
+
+                        <!-- مرحله دوم: توضیحات و تصاویر -->
+                        <section class="form-section">
+
+                            <div class="form-section-title">
+                                <span class="section-number">۲</span>
+                                <div>
+                                    <h3>توضیحات و تصاویر</h3>
+                                    <p>جزئیات بیشتری از کاری که نیاز داری بنویس.</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="requestDescription" class="form-label">
+                                    توضیحات درخواست <span>*</span>
+                                </label>
+
+                                <textarea
+                                    id="requestDescription"
+                                    name="description"
+                                    class="form-control"
+                                    rows="5"
+                                    maxlength="2000"
+                                    placeholder="مشکل یا کاری که نیاز داری رو توضیح بده. هرچقدر توضیحات دقیق‌تر باشه، متخصصان بهتر می‌تونن قیمت بدن..."
+                                    required
+                                ></textarea>
+
+                                <div class="field-hint">
+                                    حداقل ۲۰ کاراکتر بنویس.
+                                    <span id="descriptionCounter">۰ / ۲۰۰۰</span>
+                                </div>
+
+                                <div class="invalid-feedback">توضیحات باید حداقل ۲۰ کاراکتر باشد.</div>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label">
+                                    تصاویر مرتبط
+                                    <small class="optional-label">اختیاری</small>
+                                </label>
+
+                                <label for="requestImages" class="image-upload-box" id="imageUploadBox">
+                                    <i class="bi bi-cloud-arrow-up"></i>
+                                    <strong>برای انتخاب تصویر کلیک کن</strong>
+                                    <span>یا تصاویر رو اینجا قرار بده</span>
+                                    <small>حداکثر ۵ تصویر · فرمت JPG، PNG یا WEBP</small>
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="requestImages"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    multiple
+                                    hidden
+                                >
+
+                                <div class="image-preview-list" id="imagePreviewList"></div>
+                                <div class="image-error" id="imageError" role="alert"></div>
+                            </div>
+
+                        </section>
+
+                        <div class="form-divider"></div>
+
+                        <!-- مرحله سوم: محل ارائه خدمت -->
+                        <section class="form-section">
+
+                            <div class="form-section-title">
+                                <span class="section-number">۳</span>
+                                <div>
+                                    <h3>محل ارائه خدمت</h3>
+                                    <p>مشخص کن متخصص در چه محدوده‌ای باید بهت خدمات بده.</p>
+                                </div>
+                            </div>
+
+                            <div class="service-mode-group">
+                                <span class="form-label">
+                                    نوع ارائه خدمت <span>*</span>
+                                </span>
+
+                                <div class="service-mode-options">
+
+                                    <label class="service-mode-option">
+                                        <input type="radio" name="serviceMode" value="in-person" checked>
+                                        <span class="mode-option-content">
+                                            <i class="bi bi-geo-alt"></i>
+                                            <strong>حضوری</strong>
+                                            <small>نیاز به حضور متخصص</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="service-mode-option">
+                                        <input type="radio" name="serviceMode" value="remote">
+                                        <span class="mode-option-content">
+                                            <i class="bi bi-laptop"></i>
+                                            <strong>غیرحضوری</strong>
+                                            <small>انجام خدمت از راه دور</small>
+                                        </span>
+                                    </label>
+
+                                    <label class="service-mode-option">
+                                        <input type="radio" name="serviceMode" value="both">
+                                        <span class="mode-option-content">
+                                            <i class="bi bi-arrow-left-right"></i>
+                                            <strong>هر دو</strong>
+                                            <small>حضوری یا غیرحضوری</small>
+                                        </span>
+                                    </label>
+
+                                </div>
+                            </div>
+
+                            <div class="location-fields" id="locationFields">
+
+                                <div class="location-heading">
+                                    <strong>محدوده موردنظر</strong>
+                                    <span id="locationRequiredHint">برای خدمات حضوری الزامی است.</span>
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <div class="col-12 col-md-6">
+                                        <label for="province" class="form-label">
+                                            استان <span class="location-required">*</span>
+                                        </label>
+
+                                        <select id="province" name="province" class="form-select" required>
+                                            <option value="">در حال دریافت استان‌ها...</option>
+                                        </select>
+
+                                        <div class="invalid-feedback">لطفاً استان را انتخاب کن.</div>
+                                        <div class="field-status" id="provinceStatus"></div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label for="city" class="form-label">
+                                            شهر <span class="location-required">*</span>
+                                        </label>
+
+                                        <select id="city" name="city" class="form-select" required disabled>
+                                            <option value="">ابتدا استان را انتخاب کن</option>
+                                        </select>
+
+                                        <div class="invalid-feedback">لطفاً شهر را انتخاب کن.</div>
+                                        <div class="field-status" id="cityStatus"></div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="neighborhood" class="form-label">
+                                            محله یا محدوده
+                                            <small class="optional-label">اختیاری</small>
+                                        </label>
+
+                                        <select id="neighborhood" name="neighborhood" class="form-select" disabled>
+                                            <option value="">ابتدا شهر را انتخاب کن</option>
+                                        </select>
+
+                                        <div class="field-status" id="neighborhoodStatus"></div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="address" class="form-label">
+                                            آدرس یا توضیحات تکمیلی محل
+                                            <small class="optional-label">اختیاری</small>
+                                        </label>
+
+                                        <textarea
+                                            id="address"
+                                            name="address"
+                                            class="form-control"
+                                            rows="2"
+                                            maxlength="500"
+                                            placeholder="مثلاً خیابان اصلی، نزدیک میدان..."
+                                        ></textarea>
+                                    </div>
+
+                                </div>
+
+                                <div class="location-note">
+                                    <i class="bi bi-info-circle"></i>
+                                    <span>
+                                        آدرس دقیق را فقط در صورت نیاز وارد کن. برای حفظ حریم خصوصی،
+                                        اطلاعات تماس و آدرس شخصی نباید در توضیحات عمومی درخواست نوشته شود.
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <div class="form-divider"></div>
+
+                        <!-- مرحله چهارم: بودجه -->
+                        <section class="form-section">
+
+                            <div class="form-section-title">
+                                <span class="section-number">۴</span>
+                                <div>
+                                    <h3>بودجه پیشنهادی</h3>
+                                    <p>اگر مبلغی مدنظرت هست، می‌تونی این قسمت رو تکمیل کنی.</p>
+                                </div>
+                            </div>
+
+                            <div class="budget-field">
+                                <div class="budget-input-wrap">
+                                    <input
+                                        type="text"
+                                        id="budget"
+                                        name="budget"
+                                        class="form-control"
+                                        inputmode="numeric"
+                                        placeholder="مثلاً ۵۰۰۰۰۰"
+                                        autocomplete="off"
+                                    >
+                                    <span>تومان</span>
+                                </div>
+
+                                <small>
+                                    این بخش اختیاریه. متخصصان می‌تونن مستقل از بودجه پیشنهادی تو،
+                                    قیمت خودشون رو اعلام کنن.
+                                </small>
+                            </div>
+
+                        </section>
+
+                        <!-- پیام وضعیت فرم -->
+                        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+
+                        <!-- دکمه ثبت -->
+                        <div class="form-submit-area">
+                            <button type="submit" class="btn-submit-request" id="submitRequest">
+                                <span class="submit-text">ثبت درخواست</span>
+                                <span class="submit-loading" hidden>
+                                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                                    در حال ثبت...
+                                </span>
+                                <i class="bi bi-arrow-left"></i>
+                            </button>
+
+                            <p>
+                                با ثبت درخواست، متخصصان مرتبط می‌تونن جزئیات درخواستت رو مشاهده کنن.
+                            </p>
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- راهنمای کناری -->
+                <aside class="request-sidebar">
+
+                    <div class="request-guide-card">
+                        <div class="guide-icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+
+                        <h3>چطور درخواست بهتری ثبت کنی؟</h3>
+
+                        <ul>
+                            <li>
+                                <i class="bi bi-check-circle"></i>
+                                عنوان درخواست رو واضح و مشخص بنویس.
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle"></i>
+                                جزئیات کار و انتظاراتت رو توضیح بده.
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle"></i>
+                                در صورت امکان تصویر مرتبط اضافه کن.
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle"></i>
+                                محدوده جغرافیایی رو دقیق انتخاب کن.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="request-steps-card">
+                        <h3>بعد از ثبت درخواست چه اتفاقی می‌افته؟</h3>
+
+                        <div class="request-step">
+                            <span>۱</span>
+                            <div>
+                                <strong>ثبت درخواست</strong>
+                                <p>درخواستت در محلی‌جو ثبت می‌شه.</p>
+                            </div>
+                        </div>
+
+                        <div class="request-step">
+                            <span>۲</span>
+                            <div>
+                                <strong>دریافت پیشنهادها</strong>
+                                <p>متخصصان مرتبط قیمت پیشنهادی خودشون رو ارسال می‌کنن.</p>
+                            </div>
+                        </div>
+
+                        <div class="request-step">
+                            <span>۳</span>
+                            <div>
+                                <strong>انتخاب متخصص</strong>
+                                <p>پیشنهادها رو بررسی می‌کنی و متخصص موردنظرت رو انتخاب می‌کنی.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="request-security-card">
+                        <i class="bi bi-shield-check"></i>
+                        <div>
+                            <strong>حریم خصوصی تو مهمه</strong>
+                            <p>اطلاعات شخصی و تماس باید از پروفایل حساب کاربری دریافت بشه، نه از متن عمومی درخواست.</p>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+    </main>
+
+        <!-- فوتر اصلی سایت اینجا قرار می‌گیرد -->
+<footer class="site-footer">
+
+    <!-- Footer Top -->
+    <div class="footer-top">
+        <div class="container">
+
+            <div class="footer-top-content">
+
+                <!-- معرفی سایت -->
+                <div class="footer-intro">
+
+                    <span class="footer-intro-label">
+                        راهنمای کسب‌وکارهای محلی
+                    </span>
+
+                    <h2>
+                        محلی‌جو؛ راهی برای پیدا کردن خدمات و کسب‌وکارهای محلی
+                    </h2>
+
+                    <p>
+                        در محلی‌جو می‌توانی کسب‌وکارهای شهر خودت را پیدا کنی،
+                        با خدمات محلی آشنا شوی و برای انجام کارهایت
+                        با متخصصان ارتباط بگیری.
+                    </p>
+
+                </div>
+
+
+                <!-- لوگو -->
+                <a href="/" class="footer-main-logo"
+                   aria-label="صفحه اصلی محلی‌جو">
+
+                    <img
+                        src="logo/logo.png"
+                        alt="لوگوی محلی‌جو"
+                        loading="lazy"
+                    >
+
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Footer Main -->
+    <div class="footer-main">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <!-- ستون اول: دسترسی سریع -->
+                <nav class="footer-column" aria-label="دسترسی سریع">
+
+                    <h3>دسترسی سریع</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/">صفحه اصلی</a>
+                        </li>
+
+                        <li>
+                            <a href="/businesses">معرفی کسب‌وکارها</a>
+                        </li>
+
+                        <li>
+                            <a href="/categories">دسته‌بندی مشاغل</a>
+                        </li>
+
+                        <li>
+                            <a href="/service-requests">درخواست‌های خدمات</a>
+                        </li>
+
+                        <li>
+                            <a href="/about">درباره محلی‌جو</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون دوم: دسته‌بندی‌ها -->
+                <nav class="footer-column" aria-label="دسته‌بندی مشاغل">
+
+                    <h3>دسته‌بندی مشاغل</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/category/restaurants">رستوران و کافه</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/shops">فروشگاه‌ها</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/technical-services">خدمات فنی</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/beauty">زیبایی و آرایش</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/health">پزشکی و سلامت</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/education">آموزش</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون سوم: ویژه کسب‌وکارها -->
+                <nav class="footer-column" aria-label="خدمات کسب‌وکارها">
+
+                    <h3>ویژه کسب‌وکارها</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/register-business">ثبت کسب‌وکار جدید</a>
+                        </li>
+
+                        <li>
+                            <a href="/advertising">تبلیغات در محلی‌جو</a>
+                        </li>
+
+                        <li>
+                            <a href="/business-guide">راهنمای معرفی کسب‌وکار</a>
+                        </li>
+
+                        <li>
+                            <a href="/service-requests">مشاهده درخواست‌های خدمات</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون چهارم: ارتباط با ما -->
+                <div class="footer-column footer-contact">
+
+                    <h3>ارتباط با محلی‌جو</h3>
+
+                    <p>
+                        پیشنهاد، انتقاد یا سوالی داری؟
+                        خوشحال می‌شویم با ما در ارتباط باشی.
+                    </p>
+
+                    <a href="/contact" class="footer-contact-link">
+                        تماس با ما
+                        <span>←</span>
+                    </a>
+
+                    <!-- شبکه‌های اجتماعی -->
+                    <div class="footer-social">
+
+                        <a href="https://instagram.com/yourpage"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="اینستاگرام محلی‌جو">
+
+                            <i class="bi bi-instagram"></i>
+
+                        </a>
+
+                        <a href="https://t.me/yourpage"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="تلگرام محلی‌جو">
+
+                            <i class="bi bi-telegram"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+
+                <div class="footer-copyright">
+                    <p>
+                        © تمامی حقوق این وب‌سایت برای محلی‌جو محفوظ است.
+                    </p>
+                </div>
+
+                <nav class="footer-legal" aria-label="لینک‌های حقوقی">
+
+                    <a href="/terms">قوانین و مقررات</a>
+
+                    <a href="/privacy">حریم خصوصی</a>
+
+                    <a href="/contact">پشتیبانی</a>
+
+                </nav>
+
+            </div>
+
+        </div>
+    </div>
+
+</footer>
+</body>
+</html>

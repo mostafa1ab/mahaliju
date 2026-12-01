@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/categories.css">
+    <script src="js/bootstrap.bundle.js" defer></script>
+    <script src="js/categories.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+    <div class="container">
+
+        <div class="header-content">
+
+            <!-- Logo -->
+            <a href="/" class="navbar-brand d-flex align-items-center gap-2">
+                <img src="logo/logo.png" alt="لوگوی محلی‌جو">
+            </a>
+
+            <!-- Search -->
+            <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input
+                    type="search"
+                    placeholder="جستجوی کسب‌وکار یا خدمات..."
+                >
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <a href="#">صفحه اصلی</a>
+                <a href="#">دسته‌بندی‌ها</a>
+                <a href="#">کسب‌وکارها</a>
+                <a href="#">درباره ما</a>
+            </nav>
+
+            <!-- Desktop Actions -->
+            <div class="desktop-actions">
+                <a href="#" class="btn btn-outline-primary">ورود</a>
+                <a href="#" class="btn btn-primary">ثبت کسب‌وکار</a>
+            </div>
+
+        </div>
+
+    </div>
+</header>
+<nav class="mobile-bottom-nav">
+
+    <a href="/" class="bottom-item ">
+        <svg viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        <span>خانه</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="8" height="8" rx="2"/>
+            <rect x="13" y="3" width="8" height="8" rx="2"/>
+            <rect x="3" y="13" width="8" height="8" rx="2"/>
+            <rect x="13" y="13" width="8" height="8" rx="2"/>
+        </svg>
+        <span>دسته‌ها</span>
+    </a>
+
+    <a href="#" class="bottom-item add-business">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v8M8 12h8"/>
+        </svg>
+        <span>افزودن</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="7" width="18" height="14" rx="2"/>
+            <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+        </svg>
+        <span>کسب‌وکارها</span>
+    </a>
+
+    <a href="#" class="bottom-item">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+        <span>پروفایل</span>
+    </a>
+
+</nav>
+
+<main>
+
+        <!-- Page Intro -->
+        <section class="categories-hero">
+            <div class="container">
+
+                <div class="categories-hero-content">
+
+                    <span class="categories-eyebrow">
+                        راهنمای خدمات و مشاغل محلی
+                    </span>
+
+                    <h1>
+                        دسته‌بندی کسب‌وکارها
+                    </h1>
+
+                    <p>
+                        از میان دسته‌بندی‌های مختلف محلی‌جو، حوزه مورد نظرت را پیدا کن
+                        و با کسب‌وکارها و خدمات مرتبط آشنا شو.
+                    </p>
+
+                    <div class="categories-search">
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="search"
+                            id="categorySearch"
+                            placeholder="مثلاً رستوران، تعمیرات، آرایشگاه..."
+                            aria-label="جستجو در دسته‌بندی‌ها"
+                        >
+
+                        <button type="button" id="clearSearch" aria-label="پاک کردن جستجو">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Categories -->
+        <section class="categories-section container">
+
+            <div class="categories-section-header">
+                <div>
+                    <span class="section-label">همه مشاغل در یک نگاه</span>
+                    <h2>دسته‌بندی‌های اصلی</h2>
+                    <p>دسته مورد نظرت را انتخاب کن تا زیرشاخه‌های آن را ببینی.</p>
+                </div>
+
+                <span class="categories-total" id="categoriesTotal">
+                    در حال دریافت...
+                </span>
+            </div>
+
+
+            <!-- Loading -->
+            <div class="categories-status" id="categoriesLoading">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">در حال بارگذاری...</span>
+                </div>
+                <p>در حال دریافت دسته‌بندی‌ها...</p>
+            </div>
+
+
+            <!-- Error -->
+            <div class="categories-status d-none" id="categoriesError">
+                <i class="bi bi-exclamation-circle"></i>
+                <p>دریافت دسته‌بندی‌ها با مشکل مواجه شد.</p>
+                <button type="button" class="btn btn-outline-primary" id="retryCategories">
+                    تلاش مجدد
+                </button>
+            </div>
+
+
+            <!-- Empty Search -->
+            <div class="categories-status d-none" id="categoriesEmpty">
+                <i class="bi bi-search"></i>
+                <p>دسته‌بندی مورد نظرت پیدا نشد.</p>
+            </div>
+
+
+            <!-- Categories List -->
+            <div class="categories-grid" id="categoriesGrid"></div>
+
+        </section>
+
+    </main>
+
+
+        <!-- فوتر اصلی سایت اینجا قرار می‌گیرد -->
+<footer class="site-footer">
+
+    <!-- Footer Top -->
+    <div class="footer-top">
+        <div class="container">
+
+            <div class="footer-top-content">
+
+                <!-- معرفی سایت -->
+                <div class="footer-intro">
+
+                    <span class="footer-intro-label">
+                        راهنمای کسب‌وکارهای محلی
+                    </span>
+
+                    <h2>
+                        محلی‌جو؛ راهی برای پیدا کردن خدمات و کسب‌وکارهای محلی
+                    </h2>
+
+                    <p>
+                        در محلی‌جو می‌توانی کسب‌وکارهای شهر خودت را پیدا کنی،
+                        با خدمات محلی آشنا شوی و برای انجام کارهایت
+                        با متخصصان ارتباط بگیری.
+                    </p>
+
+                </div>
+
+
+                <!-- لوگو -->
+                <a href="/" class="footer-main-logo"
+                   aria-label="صفحه اصلی محلی‌جو">
+
+                    <img
+                        src="logo/logo.png"
+                        alt="لوگوی محلی‌جو"
+                        loading="lazy"
+                    >
+
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Footer Main -->
+    <div class="footer-main">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <!-- ستون اول: دسترسی سریع -->
+                <nav class="footer-column" aria-label="دسترسی سریع">
+
+                    <h3>دسترسی سریع</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/">صفحه اصلی</a>
+                        </li>
+
+                        <li>
+                            <a href="/businesses">معرفی کسب‌وکارها</a>
+                        </li>
+
+                        <li>
+                            <a href="/categories">دسته‌بندی مشاغل</a>
+                        </li>
+
+                        <li>
+                            <a href="/service-requests">درخواست‌های خدمات</a>
+                        </li>
+
+                        <li>
+                            <a href="/about">درباره محلی‌جو</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون دوم: دسته‌بندی‌ها -->
+                <nav class="footer-column" aria-label="دسته‌بندی مشاغل">
+
+                    <h3>دسته‌بندی مشاغل</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/category/restaurants">رستوران و کافه</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/shops">فروشگاه‌ها</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/technical-services">خدمات فنی</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/beauty">زیبایی و آرایش</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/health">پزشکی و سلامت</a>
+                        </li>
+
+                        <li>
+                            <a href="/category/education">آموزش</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون سوم: ویژه کسب‌وکارها -->
+                <nav class="footer-column" aria-label="خدمات کسب‌وکارها">
+
+                    <h3>ویژه کسب‌وکارها</h3>
+
+                    <ul>
+                        <li>
+                            <a href="/register-business">ثبت کسب‌وکار جدید</a>
+                        </li>
+
+                        <li>
+                            <a href="/advertising">تبلیغات در محلی‌جو</a>
+                        </li>
+
+                        <li>
+                            <a href="/business-guide">راهنمای معرفی کسب‌وکار</a>
+                        </li>
+
+                        <li>
+                            <a href="/service-requests">مشاهده درخواست‌های خدمات</a>
+                        </li>
+                    </ul>
+
+                </nav>
+
+
+                <!-- ستون چهارم: ارتباط با ما -->
+                <div class="footer-column footer-contact">
+
+                    <h3>ارتباط با محلی‌جو</h3>
+
+                    <p>
+                        پیشنهاد، انتقاد یا سوالی داری؟
+                        خوشحال می‌شویم با ما در ارتباط باشی.
+                    </p>
+
+                    <a href="/contact" class="footer-contact-link">
+                        تماس با ما
+                        <span>←</span>
+                    </a>
+
+                    <!-- شبکه‌های اجتماعی -->
+                    <div class="footer-social">
+
+                        <a href="https://instagram.com/yourpage"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="اینستاگرام محلی‌جو">
+
+                            <i class="bi bi-instagram"></i>
+
+                        </a>
+
+                        <a href="https://t.me/yourpage"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="تلگرام محلی‌جو">
+
+                            <i class="bi bi-telegram"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+
+                <div class="footer-copyright">
+                    <p>
+                        © تمامی حقوق این وب‌سایت برای محلی‌جو محفوظ است.
+                    </p>
+                </div>
+
+                <nav class="footer-legal" aria-label="لینک‌های حقوقی">
+
+                    <a href="/terms">قوانین و مقررات</a>
+
+                    <a href="/privacy">حریم خصوصی</a>
+
+                    <a href="/contact">پشتیبانی</a>
+
+                </nav>
+
+            </div>
+
+        </div>
+    </div>
+
+</footer>
+</body>
+</html>

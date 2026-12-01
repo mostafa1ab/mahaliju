@@ -1,0 +1,905 @@
+
+/* ================================
+   Business List Page
+================================ */
+
+.business-list-page {
+    min-height: 70vh;
+    padding-bottom: 50px;
+    background-color: #f8f9fc;
+}
+
+
+/* ================================
+   Breadcrumb
+================================ */
+
+.breadcrumb-section {
+    padding: 18px 0 8px;
+}
+
+.breadcrumb {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.breadcrumb a {
+    color: #777;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+    color: var(--bs-primary);
+}
+
+.breadcrumb-item.active {
+    color: #333;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    float: right;
+    padding-left: 8px;
+    padding-right: 0;
+    color: #aaa;
+}
+
+
+/* ================================
+   Category Introduction
+================================ */
+
+.category-intro-section {
+    padding: 15px 0 30px;
+}
+
+.category-intro {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 22px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #eef4ff, #f7f9ff);
+    border: 1px solid #e4eafa;
+    border-radius: 18px;
+}
+
+.category-intro-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+}
+
+.category-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    color: #3569c8;
+    background-color: #e1ebff;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.category-intro h1 {
+    margin-bottom: 12px;
+    color: #202a3c;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.category-intro-content > p {
+    max-width: 650px;
+    margin-bottom: 16px;
+    color: #697386;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.category-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #596579;
+    font-size: 12px;
+}
+
+.category-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.category-meta i {
+    color: var(--bs-primary);
+    font-size: 15px;
+}
+
+.category-meta strong {
+    color: #303b50;
+}
+
+.category-intro-icon {
+    display: none;
+    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    align-items: center;
+    justify-content: center;
+    color: #4c79d2;
+    background-color: rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+}
+
+.category-intro-icon i {
+    font-size: 55px;
+}
+
+
+/* ================================
+   Business List Section
+================================ */
+
+.business-list-section {
+    padding: 10px 0 40px;
+}
+
+.business-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.business-list-heading h2 {
+    margin-bottom: 5px;
+    color: #202a3c;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.business-list-heading p {
+    margin-bottom: 0;
+    color: #8991a0;
+    font-size: 12px;
+}
+
+
+/* ================================
+   Search and Toolbar
+================================ */
+
+.business-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 22px;
+    padding: 14px;
+    background-color: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+}
+
+.business-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    background-color: #f8f9fc;
+    border: 1px solid #e9edf3;
+    border-radius: 9px;
+}
+
+.business-search > i {
+    flex-shrink: 0;
+    color: #8b95a5;
+    font-size: 17px;
+}
+
+.business-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    color: #303b50;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+
+.business-search input::placeholder {
+    color: #a2a9b5;
+}
+
+.business-search input::-webkit-search-cancel-button,
+.business-search input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.business-search button {
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 13px;
+    color: #fff;
+    background-color: var(--bs-primary);
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.business-search button:hover {
+    background-color: #174fbb;
+}
+
+.business-toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.filter-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 39px;
+    padding: 0 13px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+.filter-toggle-btn i {
+    font-size: 15px;
+}
+
+.business-sort {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.business-sort label {
+    flex-shrink: 0;
+    color: #737d8d;
+    font-size: 11px;
+}
+
+.business-sort select {
+    width: auto;
+    min-width: 125px;
+    min-height: 39px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-right: 12px;
+    padding-left: 28px;
+    color: #303b50;
+    background-color: #fff;
+    border-color: #e6eaf0;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+
+/* ================================
+   Active Filters
+================================ */
+
+.active-filters {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.active-filters.show {
+    display: flex;
+}
+
+.active-filters-label {
+    color: #818a99;
+    font-size: 11px;
+}
+
+.filter-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    color: #426dbb;
+    background-color: #edf3ff;
+    border: 1px solid #dce8ff;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.filter-chip i {
+    font-size: 13px;
+}
+
+
+/* ================================
+   Business Grid
+================================ */
+
+.business-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+
+/* Business Card */
+
+.business-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background-color: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.business-card:hover {
+    transform: translateY(-4px);
+    border-color: #dce6f8;
+    box-shadow: 0 8px 24px rgba(34, 62, 110, 0.08);
+}
+
+
+/* Card Image */
+
+.business-card-image {
+    position: relative;
+    width: 100%;
+    height: 185px;
+    overflow: hidden;
+    background-color: #eef1f6;
+}
+
+.business-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.business-card:hover .business-card-image img {
+    transform: scale(1.05);
+}
+
+.business-card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    color: #fff;
+    background-color: #e99a24;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.business-card-badge i {
+    font-size: 11px;
+}
+
+
+/* Card Content */
+
+.business-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 15px;
+    min-width: 0;
+}
+
+.business-card-title {
+    margin-bottom: 9px;
+    color: #263248;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.business-card-title a {
+    display: block;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.business-card-title a:hover {
+    color: var(--bs-primary);
+}
+
+.business-card-description {
+    display: -webkit-box;
+    min-height: 60px;
+    margin-bottom: 13px;
+    overflow: hidden;
+    color: #7c8594;
+    font-size: 12px;
+    line-height: 20px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+
+/* Business Information */
+
+.business-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.business-card-info-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: #707b8c;
+    font-size: 11px;
+}
+
+.business-card-info-item i {
+    flex-shrink: 0;
+    color: #8796ad;
+    font-size: 14px;
+}
+
+.business-card-info-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* Rating and Status */
+
+.business-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #f0f1f4;
+}
+
+.business-card-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #d99622;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.business-card-rating i {
+    font-size: 13px;
+}
+
+.business-card-rating small {
+    color: #939ba8;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.business-card-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #239767;
+    font-size: 10px;
+}
+
+.business-card-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background-color: currentColor;
+    border-radius: 50%;
+}
+
+.business-card-status.closed {
+    color: #d45b5b;
+}
+
+
+/* Card Button */
+
+.business-card-footer {
+    display: flex;
+    margin-top: 13px;
+}
+
+.business-card-footer a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 38px;
+    color: #3269c8;
+    background-color: #edf3ff;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.business-card-footer a:hover {
+    color: #fff;
+    background-color: var(--bs-primary);
+}
+
+
+/* ================================
+   Filters Offcanvas
+================================ */
+
+.business-filters {
+    width: 320px !important;
+    max-width: 90%;
+    background-color: #fff;
+}
+
+.business-filters .offcanvas-header {
+    padding: 20px;
+    border-bottom: 1px solid #edf0f5;
+    justify-content: space-between;
+}
+
+.business-filters .offcanvas-title {
+    color: #263248;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.business-filters .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.filter-group h6 {
+    margin-bottom: 15px;
+    color: #303b50;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.filter-group .form-check {
+    margin-bottom: 12px;
+    padding-right: 25px;
+}
+
+.filter-group .form-check-input {
+    float: right;
+    margin-right: -25px;
+    margin-left: 0;
+    cursor: pointer;
+}
+
+.filter-group .form-check-label {
+    color: #6e7888;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.business-filters hr {
+    margin: 20px 0;
+    border-color: #edf0f5;
+}
+
+.filter-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.filter-actions .btn {
+    min-height: 42px;
+    font-size: 12px;
+}
+
+
+/* ================================
+   Loading / Empty / Error States
+================================ */
+
+.business-loading,
+.business-empty,
+.business-error {
+    padding: 45px 15px;
+    text-align: center;
+    background-color: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+}
+
+.business-loading .spinner-border {
+    width: 32px;
+    height: 32px;
+}
+
+.business-loading p {
+    margin: 12px 0 0;
+    color: #7c8594;
+    font-size: 12px;
+}
+
+.business-empty > i,
+.business-error > i {
+    display: block;
+    margin-bottom: 13px;
+    color: #a5afbd;
+    font-size: 35px;
+}
+
+.business-empty h3,
+.business-error h3 {
+    margin-bottom: 8px;
+    color: #303b50;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.business-empty p,
+.business-error p {
+    margin-bottom: 15px;
+    color: #8992a0;
+    font-size: 12px;
+}
+
+.business-error > i {
+    color: #dc6464;
+}
+
+
+/* ================================
+   Pagination
+================================ */
+
+.business-pagination {
+    margin-top: 35px;
+}
+
+.business-pagination .pagination {
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.business-pagination .page-item {
+    margin: 0;
+}
+
+.business-pagination .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    color: #5c687a;
+    background-color: #fff;
+    border: 1px solid #e9edf3;
+    border-radius: 7px !important;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.business-pagination .page-item.active .page-link {
+    color: #fff;
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.business-pagination .page-item.disabled .page-link {
+    color: #b6bdc8;
+    background-color: #f5f6f8;
+}
+
+
+/* ================================
+   Responsive Design
+================================ */
+
+/* Tablet */
+@media (min-width: 576px) {
+
+    .category-intro {
+        padding: 30px;
+    }
+
+    .category-intro h1 {
+        font-size: 25px;
+    }
+
+    .category-intro-icon {
+        display: flex;
+    }
+
+    .business-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .business-toolbar {
+        padding: 16px;
+    }
+
+}
+
+
+/* Desktop */
+@media (min-width: 992px) {
+
+    .breadcrumb-section {
+        padding-top: 22px;
+    }
+
+    .category-intro-section {
+        padding-bottom: 35px;
+    }
+
+    .category-intro {
+        padding: 35px 40px;
+    }
+
+    .category-intro h1 {
+        font-size: 28px;
+    }
+
+    .category-intro-content > p {
+        font-size: 14px;
+    }
+
+    .business-list-heading h2 {
+        font-size: 22px;
+    }
+
+    .business-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 18px;
+    }
+
+    .business-search {
+        max-width: 550px;
+    }
+
+    .business-toolbar-actions {
+        justify-content: flex-end;
+        flex-shrink: 0;
+    }
+
+    .business-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .business-card-image {
+        height: 195px;
+    }
+
+    .business-card-content {
+        padding: 18px;
+    }
+
+}
+
+
+/* Large Desktop */
+@media (min-width: 1200px) {
+
+    .business-grid {
+        gap: 24px;
+    }
+
+    .business-card-image {
+        height: 210px;
+    }
+
+}
+
+#businessSort{
+    padding-right:30px ;
+}
+
+
+/* Business Image Placeholder */
+
+.business-card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #6484c1;
+    background: linear-gradient(135deg, #e7efff, #f5f7fc);
+}
+
+.business-card-placeholder i {
+    font-size: 55px;
+}
+
+
+
+/* ================================
+   Nationwide Location Filters
+================================ */
+
+.location-filter-group .location-filter-field {
+    margin-bottom: 14px;
+}
+
+.location-filter-field .form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #596579;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.location-filter-field .form-select {
+    min-height: 42px;
+    border-color: #e5e9f0;
+    border-radius: 8px;
+    color: #465166;
+    font-size: 12px;
+}
+
+.location-filter-field .form-select:disabled {
+    background-color: #f6f7f9;
+    cursor: not-allowed;
+}
+
+.location-filter-status {
+    margin: 2px 0 0;
+    color: #8992a0;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.location-filter-status.is-error {
+    color: #c74646;
+}
+
+.location-filter-status.is-success {
+    color: #27845b;
+}
+
+.location-retry-btn {
+    align-self: flex-start;
+    margin-top: 8px;
+    font-size: 11px;
+}
