@@ -1,0 +1,240 @@
+/* ========================================
+   404 Error Page - Mobile First / RTL
+======================================== */
+
+.error-page {
+    padding: 42px 0 55px;
+    direction: rtl;
+}
+
+.error-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 20px 32px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    box-shadow: 0 16px 45px rgba(15, 23, 42, .06);
+    text-align: center;
+}
+
+.error-illustration {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 390px;
+    min-height: 205px;
+    margin: 0 auto;
+}
+
+.error-number {
+    position: absolute;
+    inset: 8px 0 auto;
+    color: #eff6ff;
+    font-size: clamp(104px, 30vw, 170px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -8px;
+    user-select: none;
+}
+
+.error-map {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 300px);
+    height: auto;
+    overflow: visible;
+}
+
+.map-line {
+    stroke: #bfdbfe;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 7 9;
+}
+
+.map-line-secondary {
+    stroke: #dbeafe;
+    stroke-width: 3;
+}
+
+.map-dot {
+    fill: #60a5fa;
+    stroke: #fff;
+    stroke-width: 4;
+}
+
+.pin-shadow {
+    fill: #2563eb;
+    stroke: #1d4ed8;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.pin-center {
+    fill: #fff;
+}
+
+.pin-question {
+    stroke: #2563eb;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.pin-question-dot {
+    fill: #2563eb;
+}
+
+.sparkle {
+    stroke: #93c5fd;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.error-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 570px;
+}
+
+.error-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 13px;
+    margin-bottom: 12px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.error-content h1 {
+    margin: 0 0 10px;
+    color: #172554;
+    font-size: clamp(21px, 5vw, 29px);
+    font-weight: 850;
+    line-height: 1.8;
+}
+
+.error-content p {
+    max-width: 490px;
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+.error-home-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 11px 19px;
+    margin-top: 23px;
+    color: #fff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+.error-home-link:hover {
+    color: #fff;
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.error-home-link:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+.error-home-link svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.error-hint {
+    margin-top: 14px;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+@media (min-width: 768px) {
+    .error-page {
+        padding: 70px 0 85px;
+    }
+
+    .error-panel {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 35px;
+        padding: 45px 48px;
+        text-align: right;
+    }
+
+    .error-illustration {
+        flex: 0 0 42%;
+        min-height: 270px;
+    }
+
+    .error-number {
+        inset-block-start: 18px;
+        font-size: 170px;
+    }
+
+    .error-map {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .error-content {
+        align-items: flex-start;
+        flex: 1;
+    }
+
+    .error-content p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .error-page {
+        padding: 25px 0 38px;
+    }
+
+    .error-panel {
+        padding: 22px 15px 27px;
+        border-radius: 16px;
+    }
+
+    .error-illustration {
+        min-height: 175px;
+    }
+
+    .error-home-link {
+        width: 100%;
+        padding-inline: 10px;
+    }
+}
